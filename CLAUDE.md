@@ -54,13 +54,13 @@ There are no automated tests. Before a pull request, run lint, build and typeche
 
 | Name | Hex | Variable | Use |
 |---|---|---|---|
-| Carbon | `#161616` | `--carbon` | Text, dark sections, main button |
-| Ember | `#FF5A1F` | `--ember` | Main brand color: logo, hero art, contact section, hover, focus outline |
-| Peach | `#FFD3C2` | `--peach` | Soft section background |
-| White | `#FFFFFF` | `--white` | Main background, text on Carbon |
+| Carbon | `#161616` | `--carbon` | Page background, text on light and orange sections |
+| Ember | `#FF5A1F` | `--ember` | Main brand color: logo, main button, moving strip, contact section, focus outline |
+| Peach | `#FFD3C2` | `--peach` | "How we work" section, some cards and cover tags |
+| White | `#FFFFFF` | `--white` | Text on Carbon, some cards and cover tags |
 | Graphite | `#5E5E5E` | `--graphite` | Secondary text on light backgrounds. Not used on the site yet |
 
-Supporting grays exist only in `globals.css`: `--line` `#DEDBD9` (lines on white), `#4A4A4A` (lines on Carbon), `#C9C6C4` (secondary text on Carbon), `#444` (body text in Services).
+Supporting grays exist only in `globals.css`: `--line` `#DEDBD9` (lines on white), `--line-dark` `#4A4A4A` (lines on Carbon), `--soft` `#C9C6C4` (secondary text on Carbon), `--panel` `#212121` (cards on Carbon).
 
 Contrast, where normal text needs at least 4.5:
 
@@ -77,12 +77,13 @@ Contrast, where normal text needs at least 4.5:
 
 ## Type
 
-Both fonts load through `next/font` with Latin and Cyrillic characters, and are served from the site itself.
+All fonts load through `next/font` with Latin and Cyrillic characters, and are served from the site itself.
 
-- **JetBrains Mono** (`--mono`): headings at weight 800, language switch at 500. Headings use tight negative letter spacing.
-- **IBM Plex Sans** (`--sans`): everything else, at 400, 500 and 600. Body text is 18 px with 1.55 line height.
+- **Fira Sans Extra Condensed** (`--display`): headings at weight 900, questions and contact details at 800. Headings are uppercase with tight line height.
+- **JetBrains Mono** (`--mono`): small labels and the language switch, at 500.
+- **IBM Plex Sans** (`--sans`): everything else, at 400, 500 and 600. Body text is 16 px with 1.6 line height.
 
-A new font must support Macedonian letters: ѓ ќ ѕ џ ј љ њ.
+A new font must support Macedonian letters: ѓ ќ ѕ џ ј љ њ. Also check that it draws Л, в and к the standard way. Sofia Sans uses Bulgarian shapes, so it was ruled out.
 
 ## Logo
 
@@ -103,17 +104,20 @@ PNG versions are in `logo/png`, along with `social-share.png` (1200 × 630). The
 | Component | Props | What it does |
 |---|---|---|
 | `HomePage` | `content` | The whole page. Both languages render this one component with their own content |
-| `Chevrons` | `first`, `second` (CSS colors, default Carbon and Ember) | The symbol as inline SVG, for decoration. Used in the hero and the "How we work" steps |
+| `Chevrons` | `first`, `second` (CSS colors, default Carbon and Ember) | The symbol as inline SVG, for decoration. Used on the cover, in the moving strip and on the service cards |
+| `HeroStage` | `labels` (`work.overview`), `sites` (`work.websites.items`) | Decoration on the cover: the symbol, a small fleet drawing, and tags for the apps and client websites. Hidden from screen readers. Tags must not cover the "made-up data" label |
+| `Marquee` | `words` | Decorative strip of moving words, built from the service names |
 | `FleetOverview` | `labels` (`work.overview`) | Drawing of the fleet dashboard with made-up data. Hidden from screen readers and captioned as an illustration |
 | `AppList` | `apps` (`work.apps`) | Published apps with icon, text and store links. Names, icons and links are in the component; descriptions are in `content` |
+| `SiteList` | `sites` (`work.websites`) | Client websites with logo, text and link. Logos are in the component; the rest is in `content` |
 
 All of them are server components. Add `"use client"` only when something needs state or browser events.
 
-Page order: header, hero, work (fleet software, mobile apps, websites), services, how we work, contact, footer.
+Page order: header, hero, work (fleet software, mobile apps, websites), services, how we work, questions, contact, footer. The header button links to contact.
 
 Reusable styles in `globals.css`:
 
-- `.btn` is an outlined button; add `.solid` for the filled one
+- `.btn` is an outlined button for Carbon backgrounds; add `.solid` for the orange one
 - `.muted` is secondary text, for Carbon sections only
 - `.board` is the white panel used on dark sections
 - `--pad` is the side padding of every section
@@ -122,6 +126,7 @@ Reusable styles in `globals.css`:
 
 - Breakpoints: 900 px (columns stack, menu moves below the logo) and 560 px (single column, full-width buttons)
 - Sections are full-width color blocks. Avoid gradients, shadows and emoji
+- Motion is CSS only, at the end of `globals.css`, inside `prefers-reduced-motion: no-preference`. Scroll effects also sit inside `@supports (animation-timeline: view())`. The page must be complete and readable without either
 - Keep the skip link, the visible focus outline, the correct `lang` on each page and the reduced motion rule
 - Decorative SVGs get `aria-hidden="true"`. Images that carry meaning get alt text
 
@@ -130,6 +135,10 @@ Reusable styles in `globals.css`:
 **Edit text:** change both files in `apps/web/content`. A missing field fails the build.
 
 **Add an app:** add its id to `AppId` in `types.ts`, its description to both content files, a 192 × 192 icon to `apps/web/assets/apps`, and an entry in `AppList.tsx`. Check that the store links open and which countries have the app. WalletLess isn't in the US App Store, so its link points to the Macedonian store.
+
+**Add a client website:** get the client's OK to show their name and logo. Add its id to `SiteId` in `types.ts`, its entry to both content files, a logo to `apps/web/assets/sites`, and the logo to `SiteList.tsx`. It also appears on the cover, which has places for two; a third needs its own position in `globals.css`.
+
+**Change the headline:** `hero.title` has one entry per line. The second line is outlined and the last is orange. Keep lines to about 14 characters so they fit on phones.
 
 **Add a language (Albanian, `sq`, is planned):**
 
@@ -149,4 +158,5 @@ Still open:
 
 - Check the pending DEV2 trademark, and whether the Central Registry accepts "2devs"
 - Buy the domain and choose a host
-- Replace the placeholders: websites, contact details, and the company details in the footer
+- Replace the placeholders: contact email, payment terms, and the company details in the footer
+- Confirm that Lingva La Luna and Magnolija agree to have their name and logo on the site

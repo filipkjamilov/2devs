@@ -12,7 +12,7 @@ export const en: Content = {
     work: "Work",
     services: "Services",
     how: "How we work",
-    contact: "Contact",
+    faq: "Questions",
   },
   languageSwitch: {
     locale: "mk",
@@ -21,7 +21,7 @@ export const en: Content = {
     label: "Македонска верзија",
   },
   hero: {
-    title: "Web and mobile software for growing companies",
+    title: ["Web and mobile", "software", "for growing", "companies"],
     lead: "We build the systems your team uses every day, from back-office tools to the apps your customers open.",
     start: "Start a project",
     seeWork: "See our work",
@@ -74,7 +74,21 @@ export const en: Content = {
     },
     websites: {
       title: "Websites",
-      text: "[Client names and links to the sites]",
+      link: "Open the website",
+      items: [
+        {
+          id: "lingva-la-luna",
+          title: "Lingva La Luna",
+          text: "A website for a language school in Skopje, with its English, German and French courses for children, teenagers and adults.",
+          href: "https://lingvalaluna.com/",
+        },
+        {
+          id: "magnolija",
+          title: "Magnolija",
+          text: "A website for a flower shop in Bitola, with a gallery of bouquets, ordering by phone and directions to the shop.",
+          href: "https://klementina98.github.io/Magnolija/",
+        },
+      ],
     },
   },
   services: {
@@ -115,6 +129,35 @@ export const en: Content = {
       },
     ],
   },
+  faq: {
+    title: "Common questions",
+    items: [
+      {
+        question: "How much does a project cost?",
+        answer: "It depends on what you need. After the first call you get the scope, timeline and price in writing.",
+      },
+      {
+        question: "How long does it take?",
+        answer: "That depends on the size of the project. The timeline is part of the written proposal.",
+      },
+      {
+        question: "When do I pay?",
+        answer: "[Payment terms, for example how much is paid up front and when the rest is due]",
+      },
+      {
+        question: "Will I see the work before it is finished?",
+        answer: "Yes. We show you finished parts regularly, so you can ask for changes in time.",
+      },
+      {
+        question: "Can it work on both a computer and a phone?",
+        answer: "Yes. In the car rental system we built, staff work with the same data on both.",
+      },
+      {
+        question: "What happens after launch?",
+        answer: "We stay available for fixes and improvements.",
+      },
+    ],
+  },
   contact: {
     title: "Tell us what you need built.",
     details: [
@@ -125,6 +168,7 @@ export const en: Content = {
       {
         label: "Phone",
         value: "+389 78 748 743",
+        href: "tel:+38978748743",
       },
       {
         label: "Location",
