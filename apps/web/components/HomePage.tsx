@@ -3,7 +3,7 @@ import logoColor from "@2devs/brand/logo/logo-color.svg";
 import logoOnDark from "@2devs/brand/logo/logo-on-dark.svg";
 import type { Content } from "@/content/types";
 import { Chevrons } from "./Chevrons";
-import { FleetCalendar } from "./FleetCalendar";
+import { FleetOverview } from "./FleetOverview";
 
 export function HomePage({ content }: { content: Content }) {
   const { nav, languageSwitch, hero, work, services, how, contact } = content;
@@ -55,8 +55,16 @@ export function HomePage({ content }: { content: Content }) {
               <h3>{work.fleet.title}</h3>
               <p className="muted">{work.fleet.text}</p>
             </div>
-            <FleetCalendar labels={work.calendar} />
+            <FleetOverview labels={work.overview} />
           </div>
+          <dl className="points">
+            {work.points.map(({ title, text }) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="more">
             {work.more.map(({ title, text }) => (
               <div key={title}>

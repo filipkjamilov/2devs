@@ -213,36 +213,73 @@ section {
   font-size: 14px;
 }
 
-.days, .row {
+.board-title {
+  font: 800 16px/1.3 var(--mono);
+  letter-spacing: -.02em;
+}
+
+.cars {
   display: grid;
-  grid-template-columns: 92px repeat(7,minmax(0,1fr));
-  align-items: center;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 6px;
+  margin: 16px 0;
 }
 
-.days {
-  font: 500 13px var(--mono);
-  color: var(--graphite);
-  padding-bottom: 12px;
-}
-
-.row {
-  border-top: 1px solid var(--line);
-  min-height: 54px;
-  font-weight: 500;
-}
-
-.row i {
-  height: 30px;
+.cars i {
+  aspect-ratio: 1;
   border-radius: 6px;
-  background: var(--carbon);
+}
+
+.key + .board-title {
+  margin-bottom: 14px;
+}
+
+.alert {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px 84px;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.alert strong {
+  font-weight: 600;
+}
+
+.alert span:last-child {
+  text-align: right;
+}
+
+.alert:last-child {
+  padding-bottom: 0;
+}
+
+.points {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 36px;
+  margin: 72px 0 0;
+}
+
+.points div {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.points dt {
+  font-size: 20px;
+}
+
+.points dd {
+  color: #C9C6C4;
 }
 
 .key {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 20px;
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
+  margin-bottom: 28px;
   font-size: 14px;
 }
 
@@ -407,26 +444,24 @@ footer p {
     order: -1;
     min-height: 200px;
   }
-  .how ol {
+  .how ol, .points {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
 }
 
 @media(max-width:560px) {
-  .more, .how ol {
+  .more, .how ol, .points {
     grid-template-columns: minmax(0,1fr);
   }
   .board {
     padding: 16px;
   }
-  .days, .row {
-    grid-template-columns: 72px repeat(7,minmax(0,1fr));
+  .alert {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
   }
-  .days {
-    font-size: 11px;
-  }
-  .row {
-    font-size: 13px;
+  .alert strong {
+    grid-column: 1 / -1;
   }
   .btn {
     width: 100%;
