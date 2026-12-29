@@ -258,11 +258,8 @@ main {
 .window-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   padding-left: 16px;
-  color: var(--soft);
-  font: 500 12px/1.4 var(--mono);
 }
 
 .window-bar .play {
@@ -380,11 +377,6 @@ section {
 /* The next section is also Carbon, so one gap between them is enough. */
 .work {
   padding-top: 0;
-}
-
-.cap {
-  margin-top: 14px;
-  font-size: 14px;
 }
 
 .points {

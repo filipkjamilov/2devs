@@ -33,7 +33,6 @@ export const en: Content = {
       title: "Fleet management for car rental",
       text: "Software for car rental companies. Staff work with the same data on a computer and on a phone.",
     },
-    recording: "Recorded with a made-up company and made-up data.",
     points: [
       {
         title: "Contracts",

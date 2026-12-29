@@ -64,7 +64,6 @@ export function HomePage({ content }: { content: Content }) {
             <p className="muted">{products.fleet.text}</p>
           </div>
           <ProductPreview id="fleet" title={products.fleet.title} labels={work.preview} />
-          <p className="cap muted">{products.recording}</p>
           <dl className="points">
             {products.points.map(({ title, text }) => (
               <div key={title}>

@@ -106,12 +106,12 @@ PNG versions are in `logo/png`, along with `social-share.png` (1200 × 630). The
 |---|---|---|
 | `HomePage` | `content` | The whole page. Both languages render this one component with their own content |
 | `Chevrons` | `first`, `second` (CSS colors, default Carbon and Ember) | The symbol as inline SVG, for decoration. Used on the cover, in the moving strip and on the service cards |
-| `HeroStage` | `products`, `work` | The cover: the symbol and tags for the apps and client websites as decoration, hidden from screen readers, around `ProductClip`. Tags must not cover its "made-up data" label or pause button |
+| `HeroStage` | `products`, `work` | The cover: the symbol and tags for the apps and client websites as decoration, hidden from screen readers, around `ProductClip`. Tags must not cover its pause button |
 | `Marquee` | `words` | Decorative strip of moving words, built from the service names |
 | `AppList` | `apps` (`work.apps`), `labels` (`work.preview`) | Published apps with walkthrough video, icon, text and store links. Names, icons and links are in the component; descriptions are in `content` |
 | `PreviewVideo` | `src`, `width`, `height`, `title`, `labels` (`work.preview`), `children` | Silent looping video and its pause button. Client component: it plays only while on screen and does not start by itself when reduced motion is set |
 | `SitePreview`, `AppPreview` | `id`, `title`, `labels`, and `href` or `width` | `PreviewVideo` inside a small browser window, or inside a phone |
-| `ProductClip` | `title`, `caption`, `labels` | `PreviewVideo` inside a small window on the cover, with a few seconds of the fleet software |
+| `ProductClip` | `title`, `labels` | `PreviewVideo` inside a small window on the cover, with a few seconds of the fleet software |
 | `ProductPreview` | `id`, `title`, `labels` | `PreviewVideo` inside a wide window, for the products section |
 | `SiteList` | `sites` (`work.websites`), `labels` (`work.preview`) | Client and demo websites with recording, logo, text and link. Logos are in the component; the rest is in `content`. A site without a logo shows its initial |
 
@@ -147,7 +147,7 @@ Reusable styles in `globals.css`:
 
 **Add or update an app video:** put `<id>.mp4` (H.264, 900 high, no sound, about 12 seconds) and its first frame as `<id>.jpg` in `apps/web/public/apps`, and its width in `AppList.tsx`. The current ones are real store screenshots joined with taps and transitions, not screen recordings.
 
-**Update the fleet software video:** put `fleet.mp4` (H.264, 1280 × 720, no sound, under 2 MB) and its first frame as `fleet.jpg` in `apps/web/public/products`. The current one is `fleet-recording` from the demo version of the software, which shows a made-up company and made-up data. The cover uses a 7-second cut of it, `fleet-short.mp4` and `fleet-short.jpg` (960 × 540): the dashboard, then marking damage. Never record the client's version, and keep the caption that says the company is made up.
+**Update the fleet software video:** put `fleet.mp4` (H.264, 1280 × 720, no sound, under 2 MB) and its first frame as `fleet.jpg` in `apps/web/public/products`. The current one is `fleet-recording` from the demo version of the software, which shows a made-up company and made-up data. The cover uses a 7-second cut of it, `fleet-short.mp4` and `fleet-short.jpg` (960 × 540): the dashboard, then marking damage. Never record the client's version.
 
 **Change the headline:** `hero.title` has one entry per line. The second line is outlined and the last is orange. Keep lines to about 14 characters so they fit on phones.
 

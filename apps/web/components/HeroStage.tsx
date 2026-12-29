@@ -34,7 +34,7 @@ export function HeroStage({ products, work }: Props) {
         );
       })}
       {/* Last, so the numbered tile positions in globals.css stay the same. */}
-      <ProductClip title={products.fleet.title} caption={products.recording} labels={work.preview} />
+      <ProductClip title={products.fleet.title} labels={work.preview} />
     </div>
   );
 }

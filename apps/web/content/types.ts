@@ -18,8 +18,6 @@ export type Content = {
   products: {
     title: string;
     fleet: Item;
-    /** Says that the video shows a made-up company. */
-    recording: string;
     points: Item[];
   };
   work: {
