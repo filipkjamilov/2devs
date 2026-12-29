@@ -2,6 +2,7 @@ import Image from "next/image";
 import logoColor from "@2devs/brand/logo/logo-color.svg";
 import logoOnDark from "@2devs/brand/logo/logo-on-dark.svg";
 import type { Content } from "@/content/types";
+import { AppList } from "./AppList";
 import { Chevrons } from "./Chevrons";
 import { FleetOverview } from "./FleetOverview";
 
@@ -65,13 +66,10 @@ export function HomePage({ content }: { content: Content }) {
               </div>
             ))}
           </dl>
-          <div className="more">
-            {work.more.map(({ title, text }) => (
-              <div key={title}>
-                <h3>{title}</h3>
-                <p className="muted">{text}</p>
-              </div>
-            ))}
+          <AppList apps={work.apps} />
+          <div className="websites">
+            <h3>{work.websites.title}</h3>
+            <p className="muted">{work.websites.text}</p>
           </div>
         </section>
 
