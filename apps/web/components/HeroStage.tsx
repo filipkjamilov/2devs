@@ -30,12 +30,15 @@ export function HeroStage({ labels, sites }: Props) {
         <Image src={walletlessIcon} alt="" width={64} height={64} loading="eager" />
         <span>WalletLess</span>
       </div>
-      {sites.map(({ id, title }) => (
-        <div className="tile" key={id}>
-          <Image src={siteLogos[id]} alt="" width={64} height={64} loading="eager" />
-          <span>{title}</span>
-        </div>
-      ))}
+      {sites.map(({ id, title }) => {
+        const logo = siteLogos[id];
+        return logo && (
+          <div className="tile" key={id}>
+            <Image src={logo} alt="" width={64} height={64} loading="eager" />
+            <span>{title}</span>
+          </div>
+        );
+      })}
     </div>
   );
 }

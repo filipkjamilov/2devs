@@ -475,22 +475,115 @@ section {
 
 .site {
   background: var(--panel);
+  border: 1px solid var(--line-dark);
   border-radius: 12px;
-  padding: clamp(24px,3vw,44px);
+  overflow: hidden;
+}
+
+.preview .bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 16px;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--line-dark);
+}
+
+.address {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 500 12px/1 var(--mono);
+  color: var(--soft);
+}
+
+.play {
   display: grid;
-  grid-template-columns: 112px minmax(0,1fr);
-  gap: 28px;
-  align-items: start;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.play:hover {
+  color: var(--ember);
+}
+
+.play:focus-visible {
+  outline-offset: -4px;
+}
+
+.preview a {
+  display: block;
+  overflow: hidden;
+}
+
+.preview video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: scale .6s var(--out);
+}
+
+.site:hover video {
+  scale: 1.03;
+}
+
+.site-text {
+  padding: clamp(20px,2vw,28px);
+}
+
+.site-name {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.websites .app-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+
+/* Colors of the Studio Lunela demo site. */
+.initial {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #F3E7E4;
+  color: #43202F;
+  font: 800 36px/1 var(--display);
+}
+
+.site img, .initial {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  transition: rotate .5s var(--out), scale .5s var(--out);
 }
 
 .site img {
   display: block;
-  width: 112px;
-  height: 112px;
-  transition: rotate .5s var(--out), scale .5s var(--out);
 }
 
-.site:hover img {
+.site:hover img, .site:hover .initial {
   rotate: 8deg;
   scale: 1.06;
 }
@@ -511,9 +604,33 @@ section {
   color: var(--carbon);
   border-radius: 12px;
   padding: clamp(24px,3vw,44px);
+  position: relative;
   display: grid;
-  gap: 22px;
-  align-content: start;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 24px;
+}
+
+.phone video {
+  display: block;
+  box-sizing: content-box;
+  width: auto;
+  height: 400px;
+  border: 6px solid var(--carbon);
+  border-radius: 30px;
+  background: var(--carbon);
+}
+
+/* WalletLess screenshots come from a phone with square screen corners. */
+.app:last-child .phone video {
+  border-radius: 16px;
+}
+
+.phone .play {
+  position: absolute;
+  left: clamp(24px,3vw,44px);
+  bottom: clamp(24px,3vw,44px);
+  border-radius: 50%;
+  background: var(--carbon);
 }
 
 .app:last-child {
@@ -528,6 +645,7 @@ section {
   display: block;
   width: 80px;
   height: 80px;
+  margin-bottom: 22px;
   border-radius: 18px;
   transition: rotate .5s var(--out), scale .5s var(--out);
 }
@@ -537,9 +655,13 @@ section {
   scale: 1.08;
 }
 
-.app h4, .site h4 {
+.app h4 {
   font-size: clamp(30px,3vw,46px);
   margin-bottom: 14px;
+}
+
+.site h4 {
+  font-size: clamp(28px,2.4vw,38px);
 }
 
 .store-links {
@@ -808,6 +930,13 @@ footer img {
   }
 }
 
+/* The app cards need room for text beside the phone. */
+@media(max-width:1240px) {
+  .apps .app-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
 @media(max-width:900px) {
   .top {
     flex-wrap: wrap;
@@ -841,6 +970,13 @@ footer img {
   .how ol, .points {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
+  .websites .app-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .site {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
   .card {
     top: 124px;
   }
@@ -860,12 +996,21 @@ footer img {
     padding: 7px 12px;
     font-size: 14px;
   }
-  .app-grid, .how ol, .points {
+  .how ol, .points, .app {
     grid-template-columns: minmax(0,1fr);
   }
+  .phone {
+    justify-self: center;
+  }
+  .phone video {
+    height: 360px;
+  }
+  .phone .play {
+    left: 8px;
+    bottom: 24px;
+  }
   .site {
-    grid-template-columns: minmax(0,1fr);
-    gap: 20px;
+    display: block;
   }
   .actions .btn {
     width: 100%;

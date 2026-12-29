@@ -63,6 +63,7 @@ export const mk: Content = {
       ],
       caption: "Илустрација со измислени податоци.",
     },
+    preview: { play: "Пуштете го видеото", pause: "Паузирајте го видеото" },
     apps: {
       title: "Мобилни апликации",
       items: {
@@ -87,6 +88,12 @@ export const mk: Content = {
           title: "Магнолија",
           text: "Веб-страница за цвеќара во Битола, со галерија на букети, нарачка по телефон и насоки до продавницата.",
           href: "https://klementina98.github.io/Magnolija/",
+        },
+        {
+          id: "studio-lunela",
+          title: "Студио Лунела",
+          text: "Демо веб-страница за измислен фризерски салон, со палета на бои за коса, услуги и закажување по телефон.",
+          href: "https://klementina98.github.io/HairSalon/",
         },
       ],
     },

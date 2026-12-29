@@ -63,6 +63,7 @@ export const en: Content = {
       ],
       caption: "Illustration with made-up data.",
     },
+    preview: { play: "Play the video", pause: "Pause the video" },
     apps: {
       title: "Mobile apps",
       items: {
@@ -87,6 +88,12 @@ export const en: Content = {
           title: "Magnolija",
           text: "A website for a flower shop in Bitola, with a gallery of bouquets, ordering by phone and directions to the shop.",
           href: "https://klementina98.github.io/Magnolija/",
+        },
+        {
+          id: "studio-lunela",
+          title: "Studio Lunela",
+          text: "A demo website for a made-up hair salon, with a hair color chart to try, services and booking by phone.",
+          href: "https://klementina98.github.io/HairSalon/",
         },
       ],
     },

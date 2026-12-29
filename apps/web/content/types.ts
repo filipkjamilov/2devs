@@ -4,7 +4,7 @@ type Item = { title: string; text: string };
 
 export type AppId = "costivo" | "walletless";
 
-export type SiteId = "lingva-la-luna" | "magnolija";
+export type SiteId = "lingva-la-luna" | "magnolija" | "studio-lunela";
 
 export type Content = {
   locale: Locale;
@@ -28,8 +28,13 @@ export type Content = {
       alerts: { title: string; vehicle: string; when: string }[];
       caption: string;
     };
+    preview: { play: string; pause: string };
     apps: { title: string; items: Record<AppId, string> };
-    websites: { title: string; link: string; items: (Item & { id: SiteId; href: string })[] };
+    websites: {
+      title: string;
+      link: string;
+      items: (Item & { id: SiteId; href: string })[];
+    };
   };
   services: { title: string; items: Item[] };
   how: { title: string; steps: Item[] };

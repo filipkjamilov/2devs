@@ -73,8 +73,8 @@ export function HomePage({ content }: { content: Content }) {
               </div>
             ))}
           </dl>
-          <AppList apps={work.apps} />
-          <SiteList sites={work.websites} />
+          <AppList apps={work.apps} labels={work.preview} />
+          <SiteList sites={work.websites} labels={work.preview} />
         </section>
 
         <section className="services" id="services">
