@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.next/
+out/
+.expo/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+*.zip
