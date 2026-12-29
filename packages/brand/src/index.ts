@@ -8,6 +8,7 @@ export const colors = {
 } as const;
 
 export const fonts = {
-  heading: "JetBrains Mono",
+  heading: "Fira Sans Extra Condensed",
+  label: "JetBrains Mono",
   body: "IBM Plex Sans",
 } as const;
