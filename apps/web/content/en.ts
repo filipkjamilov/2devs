@@ -63,16 +63,19 @@ export const en: Content = {
       ],
       caption: "Illustration with made-up data.",
     },
-    more: [
-      {
-        title: "Mobile apps",
-        text: "[App names, one sentence each, and App Store and Google Play links]",
+    apps: {
+      title: "Mobile apps",
+      items: {
+        costivo:
+          "Tradespeople enter materials and labor, and the app works out the price. The finished quote goes to the client straight from the phone.",
+        walletless:
+          "All your loyalty cards in one place. The app sorts them by location, so the card for the nearest store comes first.",
       },
-      {
-        title: "Websites",
-        text: "[Client names and links to the sites]",
-      },
-    ],
+    },
+    websites: {
+      title: "Websites",
+      text: "[Client names and links to the sites]",
+    },
   },
   services: {
     title: "What we can build for you",
