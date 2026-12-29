@@ -1,0 +1,30 @@
+export type Locale = "mk" | "en";
+
+type Item = { title: string; text: string };
+
+export type Content = {
+  locale: Locale;
+  meta: { title: string; description: string };
+  skipLink: string;
+  menuLabel: string;
+  nav: { work: string; services: string; how: string; contact: string };
+  languageSwitch: { locale: Locale; href: string; short: string; label: string };
+  hero: { title: string; lead: string; start: string; seeWork: string };
+  work: {
+    title: string;
+    fleet: Item;
+    calendar: {
+      days: string[];
+      vehicle: string;
+      rented: string;
+      reserved: string;
+      service: string;
+      caption: string;
+    };
+    more: Item[];
+  };
+  services: { title: string; items: Item[] };
+  how: { title: string; steps: Item[] };
+  contact: { title: string; details: { label: string; value: string }[] };
+  legal: string;
+};

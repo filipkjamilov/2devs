@@ -8,3 +8,5 @@ out/
 !.env.example
 .claude/settings.local.json
 *.zip
+next-env.d.ts
+*.tsbuildinfo

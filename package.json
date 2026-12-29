@@ -1,0 +1,12 @@
+{
+  "name": "2devs",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "npm run dev -w @2devs/web",
+    "build": "npm run build -w @2devs/web",
+    "lint": "npm run lint -w @2devs/web",
+    "typecheck": "npm run typecheck -w @2devs/web"
+  }
+}
