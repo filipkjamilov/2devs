@@ -124,7 +124,7 @@ export const mk: Content = {
       },
       {
         label: "Телефон",
-        value: "[вашиот телефон]",
+        value: "+389 78 748 743",
       },
       {
         label: "Локација",

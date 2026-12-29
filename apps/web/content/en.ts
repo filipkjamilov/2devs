@@ -124,7 +124,7 @@ export const en: Content = {
       },
       {
         label: "Phone",
-        value: "[your phone]",
+        value: "+389 78 748 743",
       },
       {
         label: "Location",
