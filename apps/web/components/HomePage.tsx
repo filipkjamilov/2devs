@@ -132,7 +132,6 @@ export function HomePage({ content }: { content: Content }) {
 
       <footer>
         <Image src={logoOnDark} alt="2devs" width={112} height={27} />
-        <p>{content.legal}</p>
       </footer>
     </>
   );

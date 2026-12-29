@@ -1,10 +1,13 @@
 import Image from "next/image";
 import costivoIcon from "@/assets/apps/costivo.png";
 import walletlessIcon from "@/assets/apps/walletless.png";
-import type { Content } from "@/content/types";
+import type { Content, SiteId } from "@/content/types";
 import { Chevrons } from "./Chevrons";
 import { FleetCars } from "./FleetOverview";
 import { siteLogos } from "./SiteList";
+
+/** Kept off the cover: Sukalo is a demo, not a client, and WalletLess is already there as an app. */
+const notOnCover: SiteId[] = ["sukalo", "walletless"];
 
 type Props = {
   labels: Content["work"]["overview"];
@@ -31,8 +34,7 @@ export function HeroStage({ labels, sites }: Props) {
         <span>WalletLess</span>
       </div>
       {sites.map(({ id, title }) => {
-        // WalletLess is already here as an app.
-        const logo = id !== "walletless" && siteLogos[id];
+        const logo = !notOnCover.includes(id) && siteLogos[id];
         return logo && (
           <div className="tile" key={id}>
             <Image src={logo} alt="" width={64} height={64} loading="eager" />

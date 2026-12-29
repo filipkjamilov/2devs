@@ -102,6 +102,12 @@ export const en: Content = {
           href: "https://klementina98.github.io/HairSalon/",
         },
         {
+          id: "sukalo",
+          title: "Sukalo",
+          text: "A demo website for a made-up bakery, with burek and pastries, a full menu with prices and ordering by phone.",
+          href: "https://klementina98.github.io/BakeryWebSite/",
+        },
+        {
           id: "walletless",
           title: "WalletLess",
           text: "A website for our loyalty card app, in Macedonian, English and Albanian, with download links for iPhone and Android.",
@@ -182,7 +188,8 @@ export const en: Content = {
     details: [
       {
         label: "Email",
-        value: "[your email]",
+        value: "2devs.info@gmail.com",
+        href: "mailto:2devs.info@gmail.com",
       },
       {
         label: "Phone",
@@ -195,5 +202,4 @@ export const en: Content = {
       },
     ],
   },
-  legal: "[Legal company name, registration number, tax number and address]",
 };

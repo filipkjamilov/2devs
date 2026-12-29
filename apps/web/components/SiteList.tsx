@@ -3,14 +3,16 @@ import walletlessIcon from "@/assets/apps/walletless.png";
 import ciconiaLogo from "@/assets/sites/ciconia-apartments.png";
 import lingvaLogo from "@/assets/sites/lingva-la-luna.png";
 import magnolijaLogo from "@/assets/sites/magnolija.png";
+import sukaloLogo from "@/assets/sites/sukalo.svg";
 import type { Content, SiteId } from "@/content/types";
 import { SitePreview } from "./SitePreview";
 
-/** Demo sites have no client logo, so they are left out here and show their initial instead. */
+/** A site without a logo here shows its initial instead. */
 export const siteLogos: Partial<Record<SiteId, StaticImageData>> = {
   "lingva-la-luna": lingvaLogo,
   magnolija: magnolijaLogo,
   "ciconia-apartments": ciconiaLogo,
+  sukalo: sukaloLogo,
   walletless: walletlessIcon,
 };
 
