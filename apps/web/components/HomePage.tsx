@@ -59,11 +59,13 @@ export function HomePage({ content }: { content: Content }) {
 
         <section className="products" id="products">
           <h2>{products.title}</h2>
-          <div className="product-intro">
-            <h3>{products.fleet.title}</h3>
-            <p className="muted">{products.fleet.text}</p>
+          <div className="product">
+            <div className="product-text">
+              <h3>{products.fleet.title}</h3>
+              <p className="muted">{products.fleet.text}</p>
+            </div>
+            <ProductPreview id="fleet" title={products.fleet.title} labels={work.preview} />
           </div>
-          <ProductPreview id="fleet" title={products.fleet.title} labels={work.preview} />
           <dl className="points">
             {products.points.map(({ title, text }) => (
               <div key={title}>

@@ -362,15 +362,22 @@ section {
   padding: clamp(72px,8vw,120px) var(--pad);
 }
 
-.product-intro {
+/* The video's width follows the screen height, so all of it fits together with the section heading.
+   350px is the header, the heading and the window bar. */
+.product {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 20px clamp(32px,5vw,72px);
-  align-items: end;
-  margin: 48px 0 32px;
+  grid-template-columns: minmax(0,1fr) clamp(500px,(100svh - 350px) * 16 / 9,64%);
+  gap: 32px clamp(32px,4vw,56px);
+  align-items: center;
+  margin-top: 40px;
 }
 
-.product-intro h3 {
+.product-text {
+  display: grid;
+  gap: 20px;
+}
+
+.product h3 {
   font-size: clamp(24px,2.4vw,35px);
 }
 
@@ -909,7 +916,7 @@ footer img {
   html {
     scroll-padding-top: 100px;
   }
-  .hero, .product-intro {
+  .hero, .product {
     grid-template-columns: minmax(0,1fr);
   }
   .hero h1 {
@@ -1099,7 +1106,7 @@ footer img {
       animation-timeline: view();
       animation-range: entry 10% cover 34%;
     }
-    .points div, .app, .site, .faq details, .product-intro {
+    .points div, .app, .site, .faq details, .product-text {
       animation: fade-up linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
