@@ -102,6 +102,12 @@ export const mk: Content = {
           href: "https://klementina98.github.io/HairSalon/",
         },
         {
+          id: "sukalo",
+          title: "Сукало",
+          text: "Демо веб-страница за измислена пекара, со бурек и слатки, цело мени со цени и нарачка по телефон.",
+          href: "https://klementina98.github.io/BakeryWebSite/",
+        },
+        {
           id: "walletless",
           title: "WalletLess",
           text: "Веб-страница за нашата апликација за картички за лојалност, на македонски, англиски и албански, со врски за преземање за iPhone и Android.",
@@ -182,7 +188,8 @@ export const mk: Content = {
     details: [
       {
         label: "Е-пошта",
-        value: "[вашата е-пошта]",
+        value: "2devs.info@gmail.com",
+        href: "mailto:2devs.info@gmail.com",
       },
       {
         label: "Телефон",
@@ -195,5 +202,4 @@ export const mk: Content = {
       },
     ],
   },
-  legal: "[Правно име на компанијата, ЕМБС, даночен број и адреса]",
 };

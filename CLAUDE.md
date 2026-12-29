@@ -82,7 +82,7 @@ All fonts load through `next/font` with Latin and Cyrillic characters, and are s
 
 - **Fira Sans Extra Condensed** (`--display`): headings at weight 900, questions and contact details at 800. Headings are uppercase with tight line height.
 - **JetBrains Mono** (`--mono`): small labels and the language switch, at 500.
-- **IBM Plex Sans** (`--sans`): everything else, at 400, 500 and 600. Body text is 16 px with 1.6 line height.
+- **IBM Plex Sans** (`--sans`): everything else, at 400, 500 and 600. Body text is 15 px with 1.6 line height.
 
 A new font must support Macedonian letters: ѓ ќ ѕ џ ј љ њ. Also check that it draws Л, в and к the standard way. Sofia Sans uses Bulgarian shapes, so it was ruled out.
 
@@ -112,7 +112,7 @@ PNG versions are in `logo/png`, along with `social-share.png` (1200 × 630). The
 | `AppList` | `apps` (`work.apps`), `labels` (`work.preview`) | Published apps with walkthrough video, icon, text and store links. Names, icons and links are in the component; descriptions are in `content` |
 | `PreviewVideo` | `src`, `width`, `height`, `title`, `labels` (`work.preview`), `children` | Silent looping video and its pause button. Client component: it plays only while on screen and does not start by itself when reduced motion is set |
 | `SitePreview`, `AppPreview` | `id`, `title`, `labels`, and `href` or `width` | `PreviewVideo` inside a small browser window, or inside a phone |
-| `SiteList` | `sites` (`work.websites`), `labels` (`work.preview`) | Client and demo websites with recording, logo, text and link. Logos are in the component; the rest is in `content`. Demo sites show an initial instead of a logo |
+| `SiteList` | `sites` (`work.websites`), `labels` (`work.preview`) | Client and demo websites with recording, logo, text and link. Logos are in the component; the rest is in `content`. A site without a logo shows its initial |
 
 All except the three preview components are server components. Add `"use client"` only when something needs state or browser events.
 
@@ -141,7 +141,7 @@ Reusable styles in `globals.css`:
 
 **Add a client website:** get the client's OK to show their name and logo. Add its id to `SiteId` in `types.ts`, its entry to both content files, a logo to `apps/web/assets/sites`, the logo to `SiteList.tsx`, and a recording (see below). It also appears on the cover, which has places for three; a fourth needs its own position in `globals.css`. The WalletLess website is left out there, because the app already has a tag.
 
-**Add a demo website:** say in both languages that it is a demo for a made-up business, as with Studio Lunela. Leave it out of `siteLogos`, which also keeps it off the cover.
+**Add a demo website:** say in both languages that it is a demo for a made-up business, as with Studio Lunela and Sukalo. If it has its own logo, add it as for a client website; otherwise the card shows the initial. Keep it off the cover: a demo with a logo goes in `notOnCover` in `HeroStage.tsx`.
 
 **Add or update a website recording:** put `<id>.mp4` (H.264, 800 × 450, no sound, about 12 seconds, under 1.5 MB) and its first frame as `<id>.jpg` in `apps/web/public/sites`. Record the site at 1280 × 720, scrolling slowly and ending back at the top so it loops. Redo it when the website changes.
 
@@ -167,5 +167,6 @@ Still open:
 
 - Check the pending DEV2 trademark, and whether the Central Registry accepts "2devs"
 - Buy the domain and choose a host
-- Replace the placeholders: contact email, payment terms, and the company details in the footer
+- Replace the payment terms placeholder
+- Add the legal company details to the footer once the company is registered, if they are required (left out for now)
 - Confirm that Lingva La Luna, Magnolija and Ciconia Apartments agree to have their name and logo on the site

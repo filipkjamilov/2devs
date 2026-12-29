@@ -25,7 +25,7 @@ body {
   margin: 0;
   color: var(--white);
   background: var(--carbon);
-  font: 400 16px/1.6 var(--sans);
+  font: 400 15px/1.6 var(--sans);
 }
 
 h1, h2, h3, h4, dt {
@@ -39,11 +39,11 @@ h1, h2, h3, h4, dt {
 }
 
 h2 {
-  font-size: clamp(36px,5vw,76px);
+  font-size: clamp(30px,3.8vw,58px);
 }
 
 h3 {
-  font-size: clamp(26px,2.4vw,36px);
+  font-size: clamp(23px,2vw,30px);
 }
 
 p, dd {
@@ -117,7 +117,7 @@ main {
   display: flex;
   gap: 28px;
   margin-left: auto;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .top nav a, .lang {
@@ -143,7 +143,7 @@ main {
   padding: 13px 24px;
   border-radius: 8px;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 15px;
   text-decoration: none;
   border: 2px solid var(--white);
   transition: background .2s, border-color .2s, color .2s, transform .2s var(--out);
@@ -167,7 +167,7 @@ main {
 
 .top .btn {
   padding: 9px 16px;
-  font-size: 15px;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -189,7 +189,7 @@ main {
 }
 
 .hero h1 {
-  font-size: clamp(40px,5.6vw,96px);
+  font-size: clamp(36px,4.5vw,76px);
   line-height: .86;
   text-wrap: nowrap;
 }
@@ -218,7 +218,7 @@ main {
 }
 
 .lead {
-  font-size: clamp(16px,1.3vw,18px);
+  font-size: clamp(15px,1.2vw,17px);
   max-width: 30em;
   margin-top: 28px;
   color: var(--soft);
@@ -278,7 +278,7 @@ main {
   border: 2px solid var(--carbon);
   background: var(--peach);
   color: var(--carbon);
-  font: 900 24px/1 var(--display);
+  font: 900 20px/1 var(--display);
 }
 
 .tile img {
@@ -337,7 +337,7 @@ main {
   align-items: center;
   width: max-content;
   color: var(--carbon);
-  font: 900 clamp(22px,2.4vw,36px)/1 var(--display);
+  font: 900 clamp(18px,1.9vw,28px)/1 var(--display);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -371,7 +371,7 @@ section {
 }
 
 .feature h3 {
-  font-size: clamp(28px,3vw,44px);
+  font-size: clamp(24px,2.4vw,35px);
 }
 
 .board {
@@ -383,7 +383,7 @@ section {
 }
 
 .board-title {
-  font: 900 20px/1 var(--display);
+  font: 900 18px/1 var(--display);
 }
 
 .cars {
@@ -440,7 +440,7 @@ section {
 
 .cap {
   margin-top: 14px;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .points {
@@ -458,7 +458,7 @@ section {
 }
 
 .points dt {
-  font-size: clamp(23px,1.9vw,28px);
+  font-size: clamp(20px,1.6vw,23px);
   margin-bottom: 14px;
 }
 
@@ -589,7 +589,7 @@ section {
   border-radius: 50%;
   background: #F3E7E4;
   color: #43202F;
-  font: 800 36px/1 var(--display);
+  font: 800 30px/1 var(--display);
 }
 
 .site img, .initial {
@@ -677,12 +677,12 @@ section {
 }
 
 .app h4 {
-  font-size: clamp(30px,3vw,46px);
+  font-size: clamp(25px,2.4vw,36px);
   margin-bottom: 14px;
 }
 
 .site h4 {
-  font-size: clamp(28px,2.4vw,38px);
+  font-size: clamp(23px,1.9vw,30px);
 }
 
 .store-links {
@@ -744,13 +744,13 @@ section {
 }
 
 .card h3 {
-  font-size: clamp(34px,5vw,76px);
+  font-size: clamp(29px,3.8vw,58px);
   position: relative;
   z-index: 1;
 }
 
 .card p {
-  font-size: clamp(16px,1.3vw,18px);
+  font-size: clamp(15px,1.2vw,17px);
   max-width: 26em;
   position: relative;
   z-index: 1;
@@ -789,11 +789,11 @@ section {
 }
 
 .how h3 {
-  font-size: clamp(26px,2.8vw,42px);
+  font-size: clamp(23px,2.2vw,33px);
 }
 
 .num {
-  font: 900 clamp(72px,9vw,136px)/.8 var(--display);
+  font: 900 clamp(60px,7vw,106px)/.8 var(--display);
   color: var(--peach);
   -webkit-text-stroke: 3px var(--carbon);
   paint-order: stroke fill;
@@ -819,7 +819,7 @@ section {
   align-items: center;
   gap: 24px;
   padding: 18px 0;
-  font: 800 clamp(20px,1.9vw,27px)/1.1 var(--display);
+  font: 800 clamp(18px,1.6vw,22px)/1.1 var(--display);
   text-transform: uppercase;
   cursor: pointer;
   list-style: none;
@@ -857,7 +857,7 @@ section {
 
 .faq details p {
   color: var(--soft);
-  font-size: 17px;
+  font-size: 15px;
   max-width: 38em;
   padding: 0 60px 26px 0;
 }
@@ -870,7 +870,7 @@ section {
 }
 
 .contact h2 {
-  font-size: clamp(42px,7vw,108px);
+  font-size: clamp(35px,5.4vw,84px);
   line-height: .86;
 }
 
@@ -887,7 +887,7 @@ section {
 }
 
 .contact .grid span, .contact .grid a {
-  font: 800 clamp(23px,2.1vw,30px)/1.1 var(--display);
+  font: 800 clamp(20px,1.7vw,25px)/1.1 var(--display);
 }
 
 .contact .grid a {
@@ -905,16 +905,11 @@ section {
 
 .contact b {
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 footer {
   padding: 40px var(--pad);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px 48px;
-  align-items: center;
-  font-size: 15px;
 }
 
 footer img {
@@ -934,12 +929,12 @@ footer img {
 }
 
 .not-found h1 {
-  font-size: clamp(36px,5vw,76px);
+  font-size: clamp(30px,3.8vw,58px);
 }
 
 @media(max-width:1200px) {
   .tile {
-    font-size: 20px;
+    font-size: 18px;
     gap: 10px;
     padding: 8px 16px 8px 8px;
     border-radius: 16px;
@@ -973,7 +968,7 @@ footer img {
     margin: 0;
     gap: 0 12px;
     flex-wrap: wrap;
-    font-size: 15px;
+    font-size: 14px;
   }
   html {
     scroll-padding-top: 100px;
@@ -982,7 +977,7 @@ footer img {
     grid-template-columns: minmax(0,1fr);
   }
   .hero h1 {
-    font-size: clamp(34px,11.4vw,80px);
+    font-size: clamp(30px,9.8vw,68px);
   }
   .stage {
     width: min(100%,520px);
@@ -1081,7 +1076,7 @@ footer img {
   }
   .faq details p {
     padding-right: 0;
-    font-size: 16px;
+    font-size: 15px;
   }
 }
 
@@ -1205,7 +1200,7 @@ footer img {
       }
       .pin h2 {
         padding: 0 var(--pad);
-        font-size: clamp(36px,5vw,76px);
+        font-size: clamp(30px,3.8vw,58px);
       }
       .how ol {
         display: flex;
@@ -1221,7 +1216,7 @@ footer img {
         width: 38vw;
       }
       .how li p {
-        font-size: 18px;
+        font-size: 16px;
         max-width: 24em;
       }
     }
