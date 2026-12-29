@@ -13,7 +13,7 @@ export function SitePreview({ id, href, title, labels }: Props) {
         <div className="preview">
           <div className="bar">
             <span className="dots" aria-hidden="true"><i /><i /><i /></span>
-            <span className="address" aria-hidden="true">{href.replace(/^https:\/\/|\/$/g, "")}</span>
+            <span className="address" aria-hidden="true">{href.replace(/^https:\/\/(www\.)?|\/$/g, "")}</span>
             {button}
           </div>
           {/* The text link below the video goes to the same place, so this one is for pointers only. */}

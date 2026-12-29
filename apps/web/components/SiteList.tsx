@@ -1,4 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
+import walletlessIcon from "@/assets/apps/walletless.png";
+import ciconiaLogo from "@/assets/sites/ciconia-apartments.png";
 import lingvaLogo from "@/assets/sites/lingva-la-luna.png";
 import magnolijaLogo from "@/assets/sites/magnolija.png";
 import type { Content, SiteId } from "@/content/types";
@@ -8,6 +10,8 @@ import { SitePreview } from "./SitePreview";
 export const siteLogos: Partial<Record<SiteId, StaticImageData>> = {
   "lingva-la-luna": lingvaLogo,
   magnolija: magnolijaLogo,
+  "ciconia-apartments": ciconiaLogo,
+  walletless: walletlessIcon,
 };
 
 type Props = { sites: Content["work"]["websites"]; labels: Content["work"]["preview"] };

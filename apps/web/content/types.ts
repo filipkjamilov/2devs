@@ -4,7 +4,7 @@ type Item = { title: string; text: string };
 
 export type AppId = "costivo" | "walletless";
 
-export type SiteId = "lingva-la-luna" | "magnolija" | "studio-lunela";
+export type SiteId = "lingva-la-luna" | "magnolija" | "ciconia-apartments" | "studio-lunela" | "walletless";
 
 export type Content = {
   locale: Locale;

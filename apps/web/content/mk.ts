@@ -90,10 +90,22 @@ export const mk: Content = {
           href: "https://klementina98.github.io/Magnolija/",
         },
         {
+          id: "ciconia-apartments",
+          title: "Ciconia Apartments",
+          text: "Веб-страница за апартмани за одмор во Стојаково, со галерија, приказната за името и проверка на слободни термини преку Airbnb.",
+          href: "https://www.ciconiaapartments.com/",
+        },
+        {
           id: "studio-lunela",
           title: "Студио Лунела",
           text: "Демо веб-страница за измислен фризерски салон, со палета на бои за коса, услуги и закажување по телефон.",
           href: "https://klementina98.github.io/HairSalon/",
+        },
+        {
+          id: "walletless",
+          title: "WalletLess",
+          text: "Веб-страница за нашата апликација за картички за лојалност, на македонски, англиски и албански, со врски за преземање за iPhone и Android.",
+          href: "https://walletlessapp.com/",
         },
       ],
     },

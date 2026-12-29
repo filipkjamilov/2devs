@@ -90,10 +90,22 @@ export const en: Content = {
           href: "https://klementina98.github.io/Magnolija/",
         },
         {
+          id: "ciconia-apartments",
+          title: "Ciconia Apartments",
+          text: "A website for holiday apartments in Stojakovo, with a photo gallery, the story behind the name and a link to check dates on Airbnb.",
+          href: "https://www.ciconiaapartments.com/",
+        },
+        {
           id: "studio-lunela",
           title: "Studio Lunela",
           text: "A demo website for a made-up hair salon, with a hair color chart to try, services and booking by phone.",
           href: "https://klementina98.github.io/HairSalon/",
+        },
+        {
+          id: "walletless",
+          title: "WalletLess",
+          text: "A website for our loyalty card app, in Macedonian, English and Albanian, with download links for iPhone and Android.",
+          href: "https://walletlessapp.com/",
         },
       ],
     },

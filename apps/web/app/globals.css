@@ -294,7 +294,7 @@ main {
 
 .tile:nth-of-type(3) {
   left: 2%;
-  bottom: 2%;
+  bottom: 13%;
   rotate: -5deg;
 }
 
@@ -309,6 +309,13 @@ main {
   left: 0;
   top: 0;
   rotate: -4deg;
+  background: var(--white);
+}
+
+.tile:nth-of-type(6) {
+  right: 2%;
+  bottom: -5%;
+  rotate: -2deg;
   background: var(--white);
 }
 
@@ -475,8 +482,14 @@ section {
 
 .site {
   background: var(--panel);
-  border: 1px solid var(--line-dark);
   border-radius: 12px;
+  padding: clamp(16px,4vw,64px);
+}
+
+.preview {
+  align-self: start;
+  border: 1px solid var(--line-dark);
+  border-radius: 10px;
   overflow: hidden;
 }
 
@@ -548,7 +561,7 @@ section {
 }
 
 .site-text {
-  padding: clamp(20px,2vw,28px);
+  padding-top: 24px;
 }
 
 .site-name {
@@ -558,8 +571,15 @@ section {
   margin-bottom: 14px;
 }
 
-.websites .app-grid {
-  grid-template-columns: repeat(3,minmax(0,1fr));
+/* With an odd number of sites, the last card fills its row. */
+@media(min-width:901px) {
+  .site:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: clamp(32px,4vw,64px);
+    align-items: center;
+  }
 }
 
 /* Colors of the Studio Lunela demo site. */
@@ -581,6 +601,7 @@ section {
 
 .site img {
   display: block;
+  border-radius: 14px;
 }
 
 .site:hover img, .site:hover .initial {
@@ -975,7 +996,12 @@ footer img {
   }
   .site {
     display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-columns: minmax(0,9fr) minmax(0,11fr);
+    gap: 24px;
+    padding: 24px;
+  }
+  .site-text {
+    padding-top: 0;
   }
   .card {
     top: 124px;
@@ -1012,6 +1038,9 @@ footer img {
   .site {
     display: block;
   }
+  .site-text {
+    padding-top: 20px;
+  }
   .actions .btn {
     width: 100%;
     text-align: center;
@@ -1020,7 +1049,7 @@ footer img {
     -webkit-text-stroke-width: 2px;
   }
   .stage {
-    height: 448px;
+    height: 516px;
   }
   .window {
     top: 68px;
@@ -1029,10 +1058,13 @@ footer img {
     top: -8px;
   }
   .tile:nth-of-type(3) {
-    bottom: 0;
+    bottom: 72px;
   }
   .tile:nth-of-type(4) {
-    bottom: 76px;
+    bottom: 146px;
+  }
+  .tile:nth-of-type(6) {
+    bottom: -4px;
   }
   .tile:nth-of-type(5) {
     top: -8px;
@@ -1112,6 +1144,7 @@ footer img {
   .tile:nth-of-type(3) { animation-delay: .95s, 2.1s; }
   .tile:nth-of-type(4) { animation-delay: 1.05s, 1.8s; }
   .tile:nth-of-type(5) { animation-delay: 1.15s, 2.4s; }
+  .tile:nth-of-type(6) { animation-delay: 1.25s, 2s; }
 
   .marquee-track { animation: strip 40s linear infinite; }
   .marquee:hover .marquee-track { animation-play-state: paused; }

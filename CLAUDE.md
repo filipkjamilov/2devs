@@ -139,7 +139,7 @@ Reusable styles in `globals.css`:
 
 **Add an app:** add its id to `AppId` in `types.ts`, its description to both content files, a 192 × 192 icon to `apps/web/assets/apps`, an entry in `AppList.tsx`, and a video (see below). Check that the store links open and which countries have the app. WalletLess isn't in the US App Store, so its link points to the Macedonian store.
 
-**Add a client website:** get the client's OK to show their name and logo. Add its id to `SiteId` in `types.ts`, its entry to both content files, a logo to `apps/web/assets/sites`, the logo to `SiteList.tsx`, and a recording (see below). It also appears on the cover, which has places for two; a third needs its own position in `globals.css`.
+**Add a client website:** get the client's OK to show their name and logo. Add its id to `SiteId` in `types.ts`, its entry to both content files, a logo to `apps/web/assets/sites`, the logo to `SiteList.tsx`, and a recording (see below). It also appears on the cover, which has places for three; a fourth needs its own position in `globals.css`. The WalletLess website is left out there, because the app already has a tag.
 
 **Add a demo website:** say in both languages that it is a demo for a made-up business, as with Studio Lunela. Leave it out of `siteLogos`, which also keeps it off the cover.
 
@@ -168,4 +168,4 @@ Still open:
 - Check the pending DEV2 trademark, and whether the Central Registry accepts "2devs"
 - Buy the domain and choose a host
 - Replace the placeholders: contact email, payment terms, and the company details in the footer
-- Confirm that Lingva La Luna and Magnolija agree to have their name and logo on the site
+- Confirm that Lingva La Luna, Magnolija and Ciconia Apartments agree to have their name and logo on the site

@@ -31,7 +31,8 @@ export function HeroStage({ labels, sites }: Props) {
         <span>WalletLess</span>
       </div>
       {sites.map(({ id, title }) => {
-        const logo = siteLogos[id];
+        // WalletLess is already here as an app.
+        const logo = id !== "walletless" && siteLogos[id];
         return logo && (
           <div className="tile" key={id}>
             <Image src={logo} alt="" width={64} height={64} loading="eager" />
