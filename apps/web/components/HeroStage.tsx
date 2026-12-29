@@ -3,45 +3,38 @@ import costivoIcon from "@/assets/apps/costivo.png";
 import walletlessIcon from "@/assets/apps/walletless.png";
 import type { Content, SiteId } from "@/content/types";
 import { Chevrons } from "./Chevrons";
-import { FleetCars } from "./FleetOverview";
+import { ProductClip } from "./ProductClip";
 import { siteLogos } from "./SiteList";
 
 /** Kept off the cover: Sukalo is a demo, not a client, and WalletLess is already there as an app. */
 const notOnCover: SiteId[] = ["sukalo", "walletless"];
 
-type Props = {
-  labels: Content["work"]["overview"];
-  sites: Content["work"]["websites"]["items"];
-};
+type Props = { products: Content["products"]; work: Content["work"] };
 
-/** Decoration for the hero: the symbol, a drawing of the fleet dashboard, the app icons and the client logos. */
-export function HeroStage({ labels, sites }: Props) {
+/** The symbol, the app icons and the client logos as decoration, around a short clip of the fleet software. */
+export function HeroStage({ products, work }: Props) {
   return (
-    <div className="stage" aria-hidden="true">
+    <div className="stage">
       <Chevrons first="var(--white)" />
-      <div className="window">
-        <p className="window-bar">{labels.caption}</p>
-        <div className="window-body">
-          <FleetCars labels={labels} />
-        </div>
-      </div>
-      <div className="tile">
+      <div className="tile" aria-hidden="true">
         <Image src={costivoIcon} alt="" width={64} height={64} loading="eager" />
         <span>Costivo</span>
       </div>
-      <div className="tile">
+      <div className="tile" aria-hidden="true">
         <Image src={walletlessIcon} alt="" width={64} height={64} loading="eager" />
         <span>WalletLess</span>
       </div>
-      {sites.map(({ id, title }) => {
+      {work.websites.items.map(({ id, title }) => {
         const logo = !notOnCover.includes(id) && siteLogos[id];
         return logo && (
-          <div className="tile" key={id}>
+          <div className="tile" key={id} aria-hidden="true">
             <Image src={logo} alt="" width={64} height={64} loading="eager" />
             <span>{title}</span>
           </div>
         );
       })}
+      {/* Last, so the numbered tile positions in globals.css stay the same. */}
+      <ProductClip title={products.fleet.title} caption={products.recording} labels={work.preview} />
     </div>
   );
 }

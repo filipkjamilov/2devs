@@ -3,13 +3,13 @@ import logoOnDark from "@2devs/brand/logo/logo-on-dark.svg";
 import type { Content } from "@/content/types";
 import { AppList } from "./AppList";
 import { Chevrons } from "./Chevrons";
-import { FleetOverview } from "./FleetOverview";
 import { HeroStage } from "./HeroStage";
 import { Marquee } from "./Marquee";
+import { ProductPreview } from "./ProductPreview";
 import { SiteList } from "./SiteList";
 
 export function HomePage({ content }: { content: Content }) {
-  const { nav, languageSwitch, hero, work, services, how, faq, contact } = content;
+  const { nav, languageSwitch, hero, products, work, services, how, faq, contact } = content;
 
   return (
     <>
@@ -19,6 +19,7 @@ export function HomePage({ content }: { content: Content }) {
           <Image src={logoOnDark} alt="2devs" width={132} height={32} loading="eager" />
         </a>
         <nav aria-label={content.menuLabel}>
+          <a href="#products">{nav.products}</a>
           <a href="#work">{nav.work}</a>
           <a href="#services">{nav.services}</a>
           <a href="#how">{nav.how}</a>
@@ -51,28 +52,31 @@ export function HomePage({ content }: { content: Content }) {
               <a className="btn" href="#work">{hero.seeWork}</a>
             </div>
           </div>
-          <HeroStage labels={work.overview} sites={work.websites.items} />
+          <HeroStage products={products} work={work} />
         </div>
 
         <Marquee words={services.items.map(({ title }) => title)} />
 
-        <section className="work" id="work">
-          <h2>{work.title}</h2>
-          <div className="feature">
-            <div className="txt">
-              <h3>{work.fleet.title}</h3>
-              <p className="muted">{work.fleet.text}</p>
-            </div>
-            <FleetOverview labels={work.overview} />
+        <section className="products" id="products">
+          <h2>{products.title}</h2>
+          <div className="product-intro">
+            <h3>{products.fleet.title}</h3>
+            <p className="muted">{products.fleet.text}</p>
           </div>
+          <ProductPreview id="fleet" title={products.fleet.title} labels={work.preview} />
+          <p className="cap muted">{products.recording}</p>
           <dl className="points">
-            {work.points.map(({ title, text }) => (
+            {products.points.map(({ title, text }) => (
               <div key={title}>
                 <dt>{title}</dt>
                 <dd>{text}</dd>
               </div>
             ))}
           </dl>
+        </section>
+
+        <section className="work" id="work">
+          <h2>{work.title}</h2>
           <AppList apps={work.apps} labels={work.preview} />
           <SiteList sites={work.websites} labels={work.preview} />
         </section>

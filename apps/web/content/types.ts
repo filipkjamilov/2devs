@@ -11,23 +11,19 @@ export type Content = {
   meta: { title: string; description: string };
   skipLink: string;
   menuLabel: string;
-  nav: { work: string; services: string; how: string; faq: string };
+  nav: { products: string; work: string; services: string; how: string; faq: string };
   languageSwitch: { locale: Locale; href: string; short: string; label: string };
   /** One entry per line of the headline. The second line is outlined and the last is orange. */
   hero: { title: string[]; lead: string; start: string; seeWork: string };
-  work: {
+  products: {
     title: string;
     fleet: Item;
+    /** Says that the video shows a made-up company. */
+    recording: string;
     points: Item[];
-    overview: {
-      today: string;
-      rented: string;
-      available: string;
-      service: string;
-      attention: string;
-      alerts: { title: string; vehicle: string; when: string }[];
-      caption: string;
-    };
+  };
+  work: {
+    title: string;
     preview: { play: string; pause: string };
     apps: { title: string; items: Record<AppId, string> };
     websites: {

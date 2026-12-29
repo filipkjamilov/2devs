@@ -246,30 +246,38 @@ main {
 
 .window {
   position: absolute;
-  top: 21%;
+  top: 22%;
   left: 2%;
-  width: min(100%,470px);
-  background: var(--white);
-  color: var(--carbon);
+  width: min(100%,480px);
+  background: var(--panel);
   border: 2px solid var(--carbon);
   border-radius: 12px;
   overflow: hidden;
-  font-size: 14px;
 }
 
 .window-bar {
-  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-left: 16px;
   color: var(--soft);
   font: 500 12px/1.4 var(--mono);
-  padding: 11px 16px;
 }
 
-.window-body {
-  padding: 20px 20px 0;
+.window-bar .play {
+  flex: none;
+}
+
+.window video {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .tile {
   position: absolute;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -286,33 +294,33 @@ main {
   border-radius: 14px;
 }
 
-.tile:nth-of-type(2) {
+.tile:nth-of-type(1) {
   right: 0;
   top: 5%;
   rotate: 5deg;
 }
 
-.tile:nth-of-type(3) {
+.tile:nth-of-type(2) {
   left: 2%;
   bottom: 13%;
   rotate: -5deg;
 }
 
-.tile:nth-of-type(4) {
+.tile:nth-of-type(3) {
   right: 0;
   bottom: 21%;
   rotate: 4deg;
   background: var(--white);
 }
 
-.tile:nth-of-type(5) {
+.tile:nth-of-type(4) {
   left: 0;
   top: 0;
   rotate: -4deg;
   background: var(--white);
 }
 
-.tile:nth-of-type(6) {
+.tile:nth-of-type(5) {
   right: 2%;
   bottom: -5%;
   rotate: -2deg;
@@ -357,85 +365,21 @@ section {
   padding: clamp(72px,8vw,120px) var(--pad);
 }
 
-.feature {
+.product-intro {
   display: grid;
-  grid-template-columns: minmax(0,5fr) minmax(0,7fr);
-  gap: clamp(32px,5vw,72px);
-  align-items: center;
-  margin-top: 48px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px clamp(32px,5vw,72px);
+  align-items: end;
+  margin: 48px 0 32px;
 }
 
-.feature .txt {
-  display: grid;
-  gap: 20px;
-}
-
-.feature h3 {
+.product-intro h3 {
   font-size: clamp(24px,2.4vw,35px);
 }
 
-.board {
-  background: var(--white);
-  color: var(--carbon);
-  border-radius: 12px;
-  padding: 28px;
-  font-size: 14px;
-}
-
-.board-title {
-  font: 900 18px/1 var(--display);
-}
-
-.cars {
-  display: grid;
-  grid-template-columns: repeat(12,minmax(0,1fr));
-  gap: 6px;
-  margin: 16px 0;
-}
-
-.cars i {
-  aspect-ratio: 1;
-  border-radius: 6px;
-}
-
-.key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin-bottom: 28px;
-  font-size: 14px;
-}
-
-.key b {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  margin-right: 8px;
-}
-
-.key + .board-title {
-  margin-bottom: 14px;
-}
-
-.alert {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) 84px 84px;
-  gap: 12px;
-  border-top: 1px solid var(--line);
-  padding: 12px 0;
-}
-
-.alert strong {
-  font-weight: 600;
-}
-
-.alert span:last-child {
-  text-align: right;
-}
-
-.alert:last-child {
-  padding-bottom: 0;
+/* The next section is also Carbon, so one gap between them is enough. */
+.work {
+  padding-top: 0;
 }
 
 .cap {
@@ -973,7 +917,7 @@ footer img {
   html {
     scroll-padding-top: 100px;
   }
-  .hero, .feature {
+  .hero, .product-intro {
     grid-template-columns: minmax(0,1fr);
   }
   .hero h1 {
@@ -1017,6 +961,10 @@ footer img {
     padding: 7px 12px;
     font-size: 14px;
   }
+  /* Five links don't fit on one row, and the questions are near the end of the page anyway. */
+  .top nav a:last-child {
+    display: none;
+  }
   .how ol, .points, .app {
     grid-template-columns: minmax(0,1fr);
   }
@@ -1047,32 +995,23 @@ footer img {
     height: 516px;
   }
   .window {
-    top: 68px;
+    top: 84px;
+    left: 0;
+  }
+  .tile:nth-of-type(1) {
+    top: -8px;
   }
   .tile:nth-of-type(2) {
-    top: -8px;
-  }
-  .tile:nth-of-type(3) {
     bottom: 72px;
   }
-  .tile:nth-of-type(4) {
+  .tile:nth-of-type(3) {
     bottom: 146px;
   }
-  .tile:nth-of-type(6) {
+  .tile:nth-of-type(5) {
     bottom: -4px;
   }
-  .tile:nth-of-type(5) {
+  .tile:nth-of-type(4) {
     top: -8px;
-  }
-  .board {
-    padding: 16px;
-  }
-  .alert {
-    grid-template-columns: minmax(0,1fr) auto;
-    gap: 2px 12px;
-  }
-  .alert strong {
-    grid-column: 1 / -1;
   }
   .faq details p {
     padding-right: 0;
@@ -1133,10 +1072,6 @@ footer img {
   to { clip-path: inset(-15% -5% -15% -5%); }
 }
 
-@keyframes tilt-in {
-  from { transform: perspective(1200px) rotateX(24deg) scale(.88); }
-}
-
 @keyframes sideways {
   to { transform: translateX(calc(-100% + 100vw)); }
 }
@@ -1152,12 +1087,12 @@ footer img {
   .actions { animation: fade-up .8s var(--out) .5s both; }
   .stage > svg path { animation: drive-in 1s var(--out) .15s both; }
   .stage > svg path:last-child { animation-delay: .3s; }
-  .window { animation: fade-up .8s var(--out) .6s both, float 4s ease-in-out 1.4s infinite alternate; }
+  .window { animation: fade-up .8s var(--out) .6s both; }
   .tile { animation: pop .6s var(--out) .85s both, float 3.2s ease-in-out 1.5s infinite alternate; }
-  .tile:nth-of-type(3) { animation-delay: .95s, 2.1s; }
-  .tile:nth-of-type(4) { animation-delay: 1.05s, 1.8s; }
-  .tile:nth-of-type(5) { animation-delay: 1.15s, 2.4s; }
-  .tile:nth-of-type(6) { animation-delay: 1.25s, 2s; }
+  .tile:nth-of-type(2) { animation-delay: .95s, 2.1s; }
+  .tile:nth-of-type(3) { animation-delay: 1.05s, 1.8s; }
+  .tile:nth-of-type(4) { animation-delay: 1.15s, 2.4s; }
+  .tile:nth-of-type(5) { animation-delay: 1.25s, 2s; }
 
   .marquee-track { animation: strip 40s linear infinite; }
   .marquee:hover .marquee-track { animation-play-state: paused; }
@@ -1172,12 +1107,7 @@ footer img {
       animation-timeline: view();
       animation-range: entry 10% cover 34%;
     }
-    .board {
-      animation: tilt-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 40%;
-    }
-    .points div, .app, .site, .faq details, .feature .txt {
+    .points div, .app, .site, .faq details, .product-intro {
       animation: fade-up linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;

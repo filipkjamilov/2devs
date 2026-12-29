@@ -9,6 +9,7 @@ export const en: Content = {
   skipLink: "Skip to content",
   menuLabel: "Main menu",
   nav: {
+    products: "Products",
     work: "Work",
     services: "Services",
     how: "How we work",
@@ -26,12 +27,13 @@ export const en: Content = {
     start: "Start a project",
     seeWork: "See our work",
   },
-  work: {
-    title: "What we have built",
+  products: {
+    title: "Our products",
     fleet: {
       title: "Fleet management for car rental",
-      text: "A system built for a car rental company. Staff work with the same data on a computer and on a phone.",
+      text: "Software for car rental companies. Staff work with the same data on a computer and on a phone.",
     },
+    recording: "Recorded with a made-up company and made-up data.",
     points: [
       {
         title: "Contracts",
@@ -50,19 +52,9 @@ export const en: Content = {
         text: "Mileage, services and photos of invoices are kept for every vehicle.",
       },
     ],
-    overview: {
-      today: "Fleet today",
-      rented: "Rented",
-      available: "Available",
-      service: "In service",
-      attention: "Needs attention",
-      alerts: [
-        { title: "Registration expires", vehicle: "Vehicle 4", when: "in 6 days" },
-        { title: "Service due", vehicle: "Vehicle 11", when: "in 400 km" },
-        { title: "Late return", vehicle: "Vehicle 2", when: "1 day" },
-      ],
-      caption: "Illustration with made-up data.",
-    },
+  },
+  work: {
+    title: "What we have built",
     preview: { play: "Play the video", pause: "Pause the video" },
     apps: {
       title: "Mobile apps",
