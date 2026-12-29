@@ -127,7 +127,7 @@ Reusable styles in `globals.css`:
 
 ## Layout and accessibility
 
-- Breakpoints: 1240 px (app cards go one under another), 900 px (columns stack, menu moves below the logo) and 560 px (single column, full-width buttons)
+- Breakpoints: 1240 px (app cards go one under another), 900 px (columns stack, menu moves below the logo), 560 px (single column, full-width buttons) and 374 px (smaller header, so the logo, button and language link stay on one row)
 - Sections are full-width color blocks. Avoid gradients, shadows and emoji
 - Motion is CSS only (except the preview videos), at the end of `globals.css`, inside `prefers-reduced-motion: no-preference`. Scroll effects also sit inside `@supports (animation-timeline: view())`. The page must be complete and readable without either
 - Keep the skip link, the visible focus outline, the correct `lang` on each page and the reduced motion rule

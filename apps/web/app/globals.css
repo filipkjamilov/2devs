@@ -1080,6 +1080,24 @@ footer img {
   }
 }
 
+/* Small phones: keeps the logo, button and language link on one row, in Macedonian too. */
+@media(max-width:374px) {
+  .top {
+    gap: 0 8px;
+  }
+  .top img {
+    width: 104px;
+  }
+  .top .btn {
+    padding: 7px 8px;
+    font-size: 13px;
+  }
+  .top nav {
+    gap: 0 8px;
+    font-size: 13px;
+  }
+}
+
 /* Motion. Everything above works and is visible without it. */
 
 @keyframes line-up {
