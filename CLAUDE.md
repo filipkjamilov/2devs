@@ -1,0 +1,152 @@
+# 2devs
+
+Website and brand for 2devs, a small software company in North Macedonia that builds web systems, mobile apps and websites. Clients are local and international.
+
+The site is a draft. It isn't online, and text in [brackets] is a placeholder.
+
+@apps/web/AGENTS.md
+
+## Rules
+
+- **Keep the fleet software client private.** Never use the client's name, logo, colors, contact details or branded screenshots in code, commits, pull requests or on the site. Describe only what the software does. If you aren't sure whether something identifies the client, ask.
+- **Don't invent facts.** No made-up client names, numbers, reviews or features. Check a product's code or store page before you describe it. Use a [bracketed placeholder] for anything unknown, and label drawings that use sample data.
+- **Change both languages together.** Every text change goes into `mk.ts` and `en.ts`.
+- **Branch, then pull request.** Don't commit to `main`. Commit, push and merge only when asked.
+- **Leave the Git email in this repo as it is.** It's set to a private GitHub address on purpose.
+
+## Commands
+
+Run these from the repo root:
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run build      # static files in apps/web/out
+npm run typecheck
+```
+
+There are no automated tests. Before a pull request, run lint, build and typecheck, then look at both languages at desktop (1366 px) and phone (375 px) widths. Macedonian text is longer than English, so check it first for wrapping.
+
+## Stack
+
+- npm workspaces: `apps/*` and `packages/*`
+- Next.js 16 (App Router), React 19 and TypeScript, exported as static files (`output: "export"`), so nothing can depend on a server at runtime
+- Plain CSS in one file, `apps/web/app/globals.css`. No Tailwind or component library
+- Planned: Expo for mobile apps in `apps/mobile`, using `packages/brand`. Client projects get their own repos
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `apps/web/app/(mk)` | Macedonian layout and page, served at `/` |
+| `apps/web/app/(en)/en` | English page, served at `/en/`. Its layout is in `(en)` |
+| `apps/web/app/global-not-found.tsx` | 404 page. Needed because each language has its own root layout. Uses the experimental `globalNotFound` option |
+| `apps/web/content` | All page text: `mk.ts`, `en.ts` and their shared type in `types.ts` |
+| `apps/web/components` | Page components |
+| `apps/web/lib/site.ts` | Fonts, brand colors as CSS variables, page metadata |
+| `packages/brand/src/index.ts` | Color and font values |
+| `packages/brand/logo` | Logo files, SVG and PNG |
+
+## Colors
+
+`packages/brand/src/index.ts` is the source. `lib/site.ts` turns each one into a CSS variable, so use `var(--ember)` and never copy the hex value.
+
+| Name | Hex | Variable | Use |
+|---|---|---|---|
+| Carbon | `#161616` | `--carbon` | Text, dark sections, main button |
+| Ember | `#FF5A1F` | `--ember` | Main brand color: logo, hero art, contact section, hover, focus outline |
+| Peach | `#FFD3C2` | `--peach` | Soft section background |
+| White | `#FFFFFF` | `--white` | Main background, text on Carbon |
+| Graphite | `#5E5E5E` | `--graphite` | Secondary text on light backgrounds. Not used on the site yet |
+
+Supporting grays exist only in `globals.css`: `--line` `#DEDBD9` (lines on white), `#4A4A4A` (lines on Carbon), `#C9C6C4` (secondary text on Carbon), `#444` (body text in Services).
+
+Contrast, where normal text needs at least 4.5:
+
+| Text on background | Ratio | OK for normal text |
+|---|---|---|
+| Carbon on White | 18.1 | Yes |
+| Carbon on Peach | 13.2 | Yes |
+| Carbon on Ember | 5.8 | Yes |
+| Ember on Carbon | 5.8 | Yes |
+| Graphite on White | 6.5 | Yes |
+| White on Ember | 3.1 | **No.** Use Carbon text on Ember |
+| Ember on White | 3.1 | **No.** Logo and shapes only |
+| Ember on Peach | 2.3 | **No.** Decoration only |
+
+## Type
+
+Both fonts load through `next/font` with Latin and Cyrillic characters, and are served from the site itself.
+
+- **JetBrains Mono** (`--mono`): headings at weight 800, language switch at 500. Headings use tight negative letter spacing.
+- **IBM Plex Sans** (`--sans`): everything else, at 400, 500 and 600. Body text is 18 px with 1.55 line height.
+
+A new font must support Macedonian letters: ѓ ќ ѕ џ ј љ њ.
+
+## Logo
+
+The symbol is two chevrons: the first Carbon (White on dark), the second Ember. In the wordmark, the "2" is Ember. Always write the name as lowercase **2devs**.
+
+| Background | File |
+|---|---|
+| Light | `logo-color.svg` |
+| Dark | `logo-on-dark.svg` |
+| One color only | `logo-black.svg`, `logo-white.svg` |
+| Small or square spaces | `symbol-color.svg`, `symbol-on-dark.svg` |
+| App icon | `app-icon.svg` |
+
+PNG versions are in `logo/png`, along with `social-share.png` (1200 × 630). The letters are outlines, so the logo doesn't need the font. Import files as `@2devs/brand/logo/logo-color.svg`.
+
+## Components
+
+| Component | Props | What it does |
+|---|---|---|
+| `HomePage` | `content` | The whole page. Both languages render this one component with their own content |
+| `Chevrons` | `first`, `second` (CSS colors, default Carbon and Ember) | The symbol as inline SVG, for decoration. Used in the hero and the "How we work" steps |
+| `FleetOverview` | `labels` (`work.overview`) | Drawing of the fleet dashboard with made-up data. Hidden from screen readers and captioned as an illustration |
+| `AppList` | `apps` (`work.apps`) | Published apps with icon, text and store links. Names, icons and links are in the component; descriptions are in `content` |
+
+All of them are server components. Add `"use client"` only when something needs state or browser events.
+
+Page order: header, hero, work (fleet software, mobile apps, websites), services, how we work, contact, footer.
+
+Reusable styles in `globals.css`:
+
+- `.btn` is an outlined button; add `.solid` for the filled one
+- `.muted` is secondary text, for Carbon sections only
+- `.board` is the white panel used on dark sections
+- `--pad` is the side padding of every section
+
+## Layout and accessibility
+
+- Breakpoints: 900 px (columns stack, menu moves below the logo) and 560 px (single column, full-width buttons)
+- Sections are full-width color blocks. Avoid gradients, shadows and emoji
+- Keep the skip link, the visible focus outline, the correct `lang` on each page and the reduced motion rule
+- Decorative SVGs get `aria-hidden="true"`. Images that carry meaning get alt text
+
+## Common changes
+
+**Edit text:** change both files in `apps/web/content`. A missing field fails the build.
+
+**Add an app:** add its id to `AppId` in `types.ts`, its description to both content files, a 192 × 192 icon to `apps/web/assets/apps`, and an entry in `AppList.tsx`. Check that the store links open and which countries have the app. WalletLess isn't in the US App Store, so its link points to the Macedonian store.
+
+**Add a language (Albanian, `sq`, is planned):**
+
+1. Add it to `Locale` in `types.ts` and create its content file.
+2. Create its route group with a layout and page, copying `(en)`.
+3. Update what assumes two languages: `languageSwitch` in `types.ts` and `HomePage`, and `buildMetadata` in `lib/site.ts`.
+
+## Writing style
+
+Plain and specific, addressed to business owners rather than developers. Short sentences, no buzzwords. The site says "we" and uses the formal Macedonian "вие" form. English is US spelling.
+
+## Going live
+
+Build with `NEXT_PUBLIC_SITE_URL` set, for example `https://2devs.mk`. Without it, pages tell search engines not to list them and leave out the canonical, language and share image tags.
+
+Still open:
+
+- Check the pending DEV2 trademark, and whether the Central Registry accepts "2devs"
+- Buy the domain and choose a host
+- Replace the placeholders: websites, contact details, and the company details in the footer
