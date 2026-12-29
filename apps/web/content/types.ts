@@ -13,12 +13,14 @@ export type Content = {
   work: {
     title: string;
     fleet: Item;
-    calendar: {
-      days: string[];
-      vehicle: string;
+    points: Item[];
+    overview: {
+      today: string;
       rented: string;
-      reserved: string;
+      available: string;
       service: string;
+      attention: string;
+      alerts: { title: string; vehicle: string; when: string }[];
       caption: string;
     };
     more: Item[];

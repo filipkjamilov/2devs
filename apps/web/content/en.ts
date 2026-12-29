@@ -30,15 +30,38 @@ export const en: Content = {
     title: "What we have built",
     fleet: {
       title: "Fleet management for car rental",
-      text: "A web system and mobile apps for companies that rent out vehicles.",
+      text: "A system built for a car rental company. Staff work with the same data on a computer and on a phone.",
     },
-    calendar: {
-      days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-      vehicle: "Vehicle",
+    points: [
+      {
+        title: "Contracts",
+        text: "Every rental is tracked from reservation to return, and the contract prints already filled in.",
+      },
+      {
+        title: "Damage",
+        text: "Damage is marked on a drawing of the car, so anything new stands out when it comes back.",
+      },
+      {
+        title: "Deadlines",
+        text: "The system warns when registration, insurance or inspection is about to expire, and when a service is due.",
+      },
+      {
+        title: "History",
+        text: "Mileage, services and photos of invoices are kept for every vehicle.",
+      },
+    ],
+    overview: {
+      today: "Fleet today",
       rented: "Rented",
-      reserved: "Reserved",
-      service: "Service",
-      caption: "[Illustration. Replace with a real screen from the system.]",
+      available: "Available",
+      service: "In service",
+      attention: "Needs attention",
+      alerts: [
+        { title: "Registration expires", vehicle: "Vehicle 4", when: "in 6 days" },
+        { title: "Service due", vehicle: "Vehicle 11", when: "in 400 km" },
+        { title: "Late return", vehicle: "Vehicle 2", when: "1 day" },
+      ],
+      caption: "Illustration with made-up data.",
     },
     more: [
       {
