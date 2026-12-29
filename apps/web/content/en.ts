@@ -1,0 +1,110 @@
+import type { Content } from "./types";
+
+export const en: Content = {
+  locale: "en",
+  meta: {
+    title: "2devs | Web and mobile software",
+    description: "2devs builds web systems, mobile apps and websites for companies in North Macedonia and abroad.",
+  },
+  skipLink: "Skip to content",
+  menuLabel: "Main menu",
+  nav: {
+    work: "Work",
+    services: "Services",
+    how: "How we work",
+    contact: "Contact",
+  },
+  languageSwitch: {
+    locale: "mk",
+    href: "/",
+    short: "MK",
+    label: "Македонска верзија",
+  },
+  hero: {
+    title: "Web and mobile software for growing companies",
+    lead: "We build the systems your team uses every day, from back-office tools to the apps your customers open.",
+    start: "Start a project",
+    seeWork: "See our work",
+  },
+  work: {
+    title: "What we have built",
+    fleet: {
+      title: "Fleet management for car rental",
+      text: "A web system and mobile apps for companies that rent out vehicles.",
+    },
+    calendar: {
+      days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      vehicle: "Vehicle",
+      rented: "Rented",
+      reserved: "Reserved",
+      service: "Service",
+      caption: "[Illustration. Replace with a real screen from the system.]",
+    },
+    more: [
+      {
+        title: "Mobile apps",
+        text: "[App names, one sentence each, and App Store and Google Play links]",
+      },
+      {
+        title: "Websites",
+        text: "[Client names and links to the sites]",
+      },
+    ],
+  },
+  services: {
+    title: "What we can build for you",
+    items: [
+      {
+        title: "Web systems",
+        text: "Bookings, stock, customers, reports. Software shaped around the way you already work.",
+      },
+      {
+        title: "Mobile apps",
+        text: "iPhone and Android apps for your customers or for your own team.",
+      },
+      {
+        title: "Websites",
+        text: "Fast sites that say clearly what you offer and how to reach you.",
+      },
+    ],
+  },
+  how: {
+    title: "From first call to support",
+    steps: [
+      {
+        title: "Talk",
+        text: "You tell us what slows your work down and what you want to achieve.",
+      },
+      {
+        title: "Proposal",
+        text: "You get the scope, timeline and price in writing.",
+      },
+      {
+        title: "Build",
+        text: "We show you finished parts regularly, so you can react in time.",
+      },
+      {
+        title: "Support",
+        text: "After launch we stay available for fixes and improvements.",
+      },
+    ],
+  },
+  contact: {
+    title: "Tell us what you need built.",
+    details: [
+      {
+        label: "Email",
+        value: "[your email]",
+      },
+      {
+        label: "Phone",
+        value: "[your phone]",
+      },
+      {
+        label: "Location",
+        value: "North Macedonia",
+      },
+    ],
+  },
+  legal: "[Legal company name, registration number, tax number and address]",
+};
