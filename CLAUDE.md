@@ -169,6 +169,5 @@ Still open:
 
 - Check the pending DEV2 trademark, and whether the Central Registry accepts "2devs"
 - Buy the domain and choose a host
-- Replace the payment terms placeholder
 - Add the legal company details to the footer once the company is registered, if they are required (left out for now)
 - Confirm that Lingva La Luna, Magnolija and Ciconia Apartments agree to have their name and logo on the site
