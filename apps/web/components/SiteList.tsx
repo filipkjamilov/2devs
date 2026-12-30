@@ -28,7 +28,7 @@ export function SiteList({ sites: { title, link, items }, labels }: Props) {
           const logo = siteLogos[site.id];
           return (
             <div className="site" key={site.id}>
-              <SitePreview id={site.id} href={site.href} title={site.title} labels={labels} />
+              <SitePreview id={site.id} href={site.href} barLabel={site.barLabel} title={site.title} labels={labels} />
               <div className="site-text">
                 <div className="site-name">
                   {logo ? (
