@@ -27,7 +27,8 @@ export type Content = {
     websites: {
       title: string;
       link: string;
-      items: (Item & { id: SiteId; href: string })[];
+      /** `barLabel` replaces the address in the small browser window, for sites without their own domain. */
+      items: (Item & { id: SiteId; href: string; barLabel?: string })[];
     };
   };
   services: { title: string; items: Item[] };

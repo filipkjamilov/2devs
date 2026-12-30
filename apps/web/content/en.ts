@@ -79,6 +79,7 @@ export const en: Content = {
           title: "Magnolija",
           text: "A website for a flower shop in Bitola, with a gallery of bouquets, ordering by phone and directions to the shop.",
           href: "https://klementina98.github.io/Magnolija/",
+          barLabel: "Flower shop",
         },
         {
           id: "ciconia-apartments",
@@ -91,12 +92,14 @@ export const en: Content = {
           title: "Studio Lunela",
           text: "A demo website for a made-up hair salon, with a hair color chart to try, services and booking by phone.",
           href: "https://klementina98.github.io/HairSalon/",
+          barLabel: "Hair salon",
         },
         {
           id: "sukalo",
           title: "Sukalo",
           text: "A demo website for a made-up bakery, with burek and pastries, a full menu with prices and ordering by phone.",
           href: "https://klementina98.github.io/BakeryWebSite/",
+          barLabel: "Bakery",
         },
         {
           id: "walletless",

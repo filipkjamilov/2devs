@@ -79,6 +79,7 @@ export const mk: Content = {
           title: "Магнолија",
           text: "Веб-страница за цвеќара во Битола, со галерија на букети, нарачка по телефон и насоки до продавницата.",
           href: "https://klementina98.github.io/Magnolija/",
+          barLabel: "Цвеќара",
         },
         {
           id: "ciconia-apartments",
@@ -91,12 +92,14 @@ export const mk: Content = {
           title: "Студио Лунела",
           text: "Демо веб-страница за измислен фризерски салон, со палета на бои за коса, услуги и закажување по телефон.",
           href: "https://klementina98.github.io/HairSalon/",
+          barLabel: "Фризерски салон",
         },
         {
           id: "sukalo",
           title: "Сукало",
           text: "Демо веб-страница за измислена пекара, со бурек и слатки, цело мени со цени и нарачка по телефон.",
           href: "https://klementina98.github.io/BakeryWebSite/",
+          barLabel: "Пекара",
         },
         {
           id: "walletless",

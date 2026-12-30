@@ -110,7 +110,7 @@ PNG versions are in `logo/png`, along with `social-share.png` (1200 × 630). The
 | `Marquee` | `words` | Decorative strip of moving words, built from the service names |
 | `AppList` | `apps` (`work.apps`), `labels` (`work.preview`) | Published apps with walkthrough video, icon, text and store links. Names, icons and links are in the component; descriptions are in `content` |
 | `PreviewVideo` | `src`, `width`, `height`, `title`, `labels` (`work.preview`), `children` | Silent looping video and its pause button. Client component: it plays only while on screen and does not start by itself when reduced motion is set |
-| `SitePreview`, `AppPreview` | `id`, `title`, `labels`, and `href` or `width` | `PreviewVideo` inside a small browser window, or inside a phone |
+| `SitePreview`, `AppPreview` | `id`, `title`, `labels`, and `href` with an optional `barLabel`, or `width` | `PreviewVideo` inside a small browser window, or inside a phone. The window shows the address, or `barLabel` for a site without its own domain |
 | `ProductClip` | `title`, `labels` | `PreviewVideo` inside a small window on the cover, with a few seconds of the fleet software |
 | `ProductPreview` | `id`, `title`, `labels` | `PreviewVideo` inside a wide window, for the products section |
 | `SiteList` | `sites` (`work.websites`), `labels` (`work.preview`) | Client and demo websites with recording, logo, text and link. Logos are in the component; the rest is in `content`. A site without a logo shows its initial |
