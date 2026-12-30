@@ -110,7 +110,7 @@ PNG versions are in `logo/png`, along with `social-share.png` (1200 × 630). The
 | `Marquee` | `words` | Decorative strip of moving words, built from the service names |
 | `AppList` | `apps` (`work.apps`), `labels` (`work.preview`) | Published apps with walkthrough video, icon, text and store links. Names, icons and links are in the component; descriptions are in `content` |
 | `PreviewVideo` | `src`, `width`, `height`, `title`, `labels` (`work.preview`), `children` | Silent looping video and its pause button. Client component: it plays only while on screen and does not start by itself when reduced motion is set |
-| `SitePreview`, `AppPreview` | `id`, `title`, `labels`, and `href` with an optional `barLabel`, or `width` | `PreviewVideo` inside a small browser window, or inside a phone. The window shows the address, or `barLabel` for a site without its own domain |
+| `SitePreview`, `AppPreview` | `id`, `title`, `labels`, and `href` with an optional `barLabel`, or `device` and `width` | `PreviewVideo` inside a small browser window, or inside a phone (`iphone` or `android`). The window shows the address, or `barLabel` for a site without its own domain |
 | `ProductClip` | `title`, `labels` | `PreviewVideo` inside a small window on the cover, with a few seconds of the fleet software |
 | `ProductPreview` | `id`, `title`, `labels` | `PreviewVideo` inside a wide window, for the products section |
 | `SiteList` | `sites` (`work.websites`), `labels` (`work.preview`) | Client and demo websites with recording, logo, text and link. Logos are in the component; the rest is in `content`. A site without a logo shows its initial |
@@ -145,7 +145,7 @@ Reusable styles in `globals.css`:
 
 **Add or update a website recording:** put `<id>.mp4` (H.264, 800 × 450, no sound, about 12 seconds, under 1.5 MB) and its first frame as `<id>.jpg` in `apps/web/public/sites`. Record the site at 1280 × 720, scrolling slowly and ending back at the top so it loops. Redo it when the website changes.
 
-**Add or update an app video:** put `<id>.mp4` (H.264, 900 high, no sound, about 12 seconds) and its first frame as `<id>.jpg` in `apps/web/public/apps`, and its width in `AppList.tsx`. The current ones are real store screenshots joined with taps and transitions, not screen recordings.
+**Add or update an app video:** put `<id>.mp4` (H.264, 900 high, no sound, about 12 seconds) and its first frame as `<id>.jpg` in `apps/web/public/apps`, and its width and `device` in `AppList.tsx`. The current ones are real store screenshots joined with taps and transitions, not screen recordings: Costivo from the App Store, WalletLess from Google Play.
 
 **Update the fleet software video:** put `fleet.mp4` (H.264, 1280 × 720, no sound, under 2 MB) and its first frame as `fleet.jpg` in `apps/web/public/products`. The current one is `fleet-recording` from the demo version of the software, which shows a made-up company and made-up data. The cover uses a 7-second cut of it, `fleet-short.mp4` and `fleet-short.jpg` (960 × 540): the dashboard, then marking damage. Never record the client's version.
 

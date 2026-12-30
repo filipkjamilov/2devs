@@ -584,9 +584,36 @@ section {
   background: var(--carbon);
 }
 
-/* WalletLess screenshots come from a phone with square screen corners. */
-.app:last-child .phone video {
-  border-radius: 16px;
+.device {
+  position: relative;
+  width: fit-content;
+}
+
+/* Android phone: thin border, metal edge, and volume and power buttons on the right. */
+.device.android {
+  margin: 2px 5px 2px 2px;
+}
+
+.device.android video {
+  border-width: 5px;
+  border-radius: 26px;
+  outline: 2px solid var(--graphite);
+}
+
+.device.android::before, .device.android::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 2px);
+  top: 21%;
+  width: 3px;
+  height: 15%;
+  border-radius: 0 2px 2px 0;
+  background: var(--graphite);
+}
+
+.device.android::after {
+  top: 40%;
+  height: 8%;
 }
 
 .phone .play {
