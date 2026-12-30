@@ -161,7 +161,7 @@ export const en: Content = {
       },
       {
         question: "When do I pay?",
-        answer: "[Payment terms, for example how much is paid up front and when the rest is due]",
+        answer: "You don't pay anything up front. First you see what we've built, and you pay once you're happy with it.",
       },
       {
         question: "Will I see the work before it is finished?",
