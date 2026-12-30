@@ -34,5 +34,5 @@ export type Content = {
   services: { title: string; items: Item[] };
   how: { title: string; steps: Item[] };
   faq: { title: string; items: { question: string; answer: string }[] };
-  contact: { title: string; details: { label: string; value: string; href?: string }[] };
+  contact: { title: string; cta: string; details: { label: string; value: string; href?: string }[] };
 };
