@@ -8,6 +8,8 @@ type App = {
   id: AppId;
   name: string;
   icon: StaticImageData;
+  /** The phone its screenshots come from. */
+  device: "iphone" | "android";
   /** Width of the walkthrough video. All are 900 high. */
   videoWidth: number;
   stores: { name: string; href: string }[];
@@ -19,6 +21,7 @@ const apps: App[] = [
     id: "costivo",
     name: "Costivo",
     icon: costivoIcon,
+    device: "iphone",
     videoWidth: 414,
     stores: [{ name: "App Store", href: "https://apps.apple.com/app/id6758861678" }],
   },
@@ -26,7 +29,8 @@ const apps: App[] = [
     id: "walletless",
     name: "WalletLess",
     icon: walletlessIcon,
-    videoWidth: 506,
+    device: "android",
+    videoWidth: 426,
     stores: [
       { name: "App Store", href: "https://apps.apple.com/mk/app/walletless-app/id1622182327" },
       { name: "Google Play", href: "https://play.google.com/store/apps/details?id=com.walletless.walletlessApp" },
@@ -41,7 +45,7 @@ export function AppList({ apps: { title, items }, labels }: Props) {
     <div className="apps">
       <h3>{title}</h3>
       <div className="app-grid">
-        {apps.map(({ id, name, icon, videoWidth, stores }) => (
+        {apps.map(({ id, name, icon, device, videoWidth, stores }) => (
           <div className="app" key={id}>
             <div>
               <Image src={icon} alt="" width={72} height={72} />
@@ -55,7 +59,7 @@ export function AppList({ apps: { title, items }, labels }: Props) {
                 ))}
               </div>
             </div>
-            <AppPreview id={id} width={videoWidth} title={name} labels={labels} />
+            <AppPreview id={id} device={device} width={videoWidth} title={name} labels={labels} />
           </div>
         ))}
       </div>
