@@ -179,6 +179,7 @@ export const mk: Content = {
   },
   contact: {
     title: "Кажете ни што треба да изградиме.",
+    cta: "Пишете ни на е-пошта",
     details: [
       {
         label: "Е-пошта",

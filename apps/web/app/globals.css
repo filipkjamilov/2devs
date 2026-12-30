@@ -15,6 +15,7 @@
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
   -webkit-text-size-adjust: 100%;
@@ -48,6 +49,12 @@ h3 {
 
 p, dd {
   margin: 0;
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--carbon);
 }
 
 a {
@@ -358,8 +365,28 @@ main {
 
 /* Sections */
 
+main {
+  counter-reset: section;
+}
+
 section {
+  counter-increment: section;
   padding: clamp(72px,8vw,120px) var(--pad);
+}
+
+/* Each section is numbered 01 to 06 in front of its heading. */
+section > h2::before, .pin > h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 22px;
+  font: 500 13px/1 var(--mono);
+  letter-spacing: .08em;
+  color: var(--ember);
+}
+
+/* Ember is too light on peach and is the section color on Ember, so these use Carbon. */
+.how h2::before, .contact h2::before {
+  color: var(--carbon);
 }
 
 /* The video's width follows the screen height, so all of it fits together with the section heading.
@@ -391,9 +418,11 @@ section {
   grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 16px;
   margin: 64px 0 0;
+  counter-reset: point;
 }
 
 .points div {
+  counter-increment: point;
   background: var(--panel);
   border-radius: 12px;
   padding: 28px 24px 32px;
@@ -403,6 +432,19 @@ section {
 .points dt {
   font-size: clamp(20px,1.6vw,23px);
   margin-bottom: 14px;
+}
+
+.points dt::before {
+  content: counter(point, decimal-leading-zero);
+  display: block;
+  margin-bottom: 18px;
+  font: 500 13px/1 var(--mono);
+  letter-spacing: .08em;
+  color: var(--ember);
+}
+
+.points div:hover dt::before {
+  color: var(--carbon);
 }
 
 .points dd {
@@ -552,8 +594,10 @@ section {
   scale: 1.06;
 }
 
-.site a:hover {
-  color: var(--ember);
+.site-link {
+  margin-top: 24px;
+  padding: 11px 20px;
+  font-size: 14px;
 }
 
 .app-grid {
@@ -734,6 +778,10 @@ section {
   opacity: .1;
 }
 
+.cta-row {
+  margin-top: 56px;
+}
+
 /* How we work: steps slide sideways on wide screens */
 
 .how {
@@ -873,19 +921,63 @@ section {
   outline-color: var(--carbon);
 }
 
+.contact .btn {
+  margin-top: 48px;
+  background: var(--carbon);
+  border-color: var(--carbon);
+  color: var(--ember);
+}
+
+.contact .btn:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--carbon);
+}
+
 .contact b {
   font-weight: 600;
   font-size: 14px;
 }
 
 footer {
-  padding: 40px var(--pad);
+  padding: 32px var(--pad) 40px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
 }
 
 footer img {
   width: 112px;
   height: auto;
   display: block;
+}
+
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.foot-links a {
+  display: block;
+  padding: 12px 0;
+  text-decoration: none;
+}
+
+.foot-links a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--ember);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
 .not-found {
@@ -934,9 +1026,12 @@ footer img {
     display: flex;
     flex-direction: column;
   }
-  .site .store-links {
+  .site-text > p {
+    margin-bottom: 24px;
+  }
+  .site .site-link {
+    align-self: flex-start;
     margin-top: auto;
-    padding-top: 10px;
   }
 }
 
@@ -1034,9 +1129,12 @@ footer img {
   .site-text {
     padding-top: 20px;
   }
-  .actions .btn {
+  .actions .btn, .cta-row .btn, .contact .btn {
     width: 100%;
     text-align: center;
+  }
+  .card {
+    min-height: min(240px,40svh);
   }
   .hero h1 > span:nth-child(2), .num {
     -webkit-text-stroke-width: 2px;
@@ -1097,6 +1195,14 @@ footer img {
   from { opacity: 0; transform: translateY(28px); }
 }
 
+@keyframes reveal {
+  from { opacity: 0; translate: 0 6px; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: perspective(1200px) rotateX(12deg) translateY(56px); }
+  to { opacity: 1; transform: none; }
+}
 @keyframes drive-in {
   from { transform: translateX(-70%); opacity: 0; }
 }
@@ -1134,6 +1240,15 @@ footer img {
   .hero h1 > span:nth-child(3) > span { animation-delay: .16s; }
   .hero h1 > span:nth-child(4) > span { animation-delay: .24s; }
   .lead { animation: fade-up .8s var(--out) .4s both; }
+  .faq details[open] p { animation: reveal .5s var(--out); }
+  /* The service symbols shift a little and brighten when their card is hovered. */
+  .card svg {
+    transition: translate .6s var(--out), opacity .6s var(--out);
+  }
+  .card:hover svg {
+    translate: -4% 0;
+    opacity: .16;
+  }
   .actions { animation: fade-up .8s var(--out) .5s both; }
   .stage > svg path { animation: drive-in 1s var(--out) .15s both; }
   .stage > svg path:last-child { animation-delay: .3s; }
@@ -1161,6 +1276,16 @@ footer img {
       animation: fade-up linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
+    }
+    /* The four points arrive one after another. */
+    .points div:nth-child(2) { animation-range: entry 4% entry 74%; }
+    .points div:nth-child(3) { animation-range: entry 8% entry 78%; }
+    .points div:nth-child(4) { animation-range: entry 12% entry 82%; }
+    /* The fleet window rises into place as it comes on screen. */
+    .product .preview {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
     }
 
     @media(min-width:901px) and (min-height:640px) {
@@ -1198,6 +1323,26 @@ footer img {
       .how li p {
         font-size: 16px;
         max-width: 24em;
+      }
+      /* A line under the pinned steps fills as the visitor scrolls through them. */
+      .pin::before, .pin::after {
+        content: "";
+        position: absolute;
+        left: var(--pad);
+        right: var(--pad);
+        bottom: 56px;
+        height: 4px;
+        background: var(--carbon);
+      }
+      .pin::before {
+        opacity: .15;
+      }
+      .pin::after {
+        transform-origin: left;
+        transform: scaleX(0);
+        animation: progress linear both;
+        animation-timeline: --how;
+        animation-range: contain 4% contain 96%;
       }
     }
   }

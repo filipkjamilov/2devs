@@ -39,9 +39,7 @@ export function SiteList({ sites: { title, link, items }, labels }: Props) {
                   <h4>{site.title}</h4>
                 </div>
                 <p className="muted">{site.text}</p>
-                <div className="store-links">
-                  <a href={site.href} aria-label={`${link}, ${site.title}`}>{link}</a>
-                </div>
+                <a className="btn site-link" href={site.href} aria-label={`${link}, ${site.title}`}>{link}</a>
               </div>
             </div>
           );

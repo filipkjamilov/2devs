@@ -179,6 +179,7 @@ export const en: Content = {
   },
   contact: {
     title: "Tell us what you need built.",
+    cta: "Email us",
     details: [
       {
         label: "Email",

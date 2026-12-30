@@ -10,6 +10,15 @@ import { SiteList } from "./SiteList";
 
 export function HomePage({ content }: { content: Content }) {
   const { nav, languageSwitch, hero, products, work, services, how, faq, contact } = content;
+  // The header and the footer both link to these, in page order.
+  const sections = [
+    { href: "#products", label: nav.products },
+    { href: "#work", label: nav.work },
+    { href: "#services", label: nav.services },
+    { href: "#how", label: nav.how },
+    { href: "#faq", label: nav.faq },
+  ];
+  const mailto = contact.details.find(({ href }) => href?.startsWith("mailto:"))?.href;
 
   return (
     <>
@@ -19,11 +28,9 @@ export function HomePage({ content }: { content: Content }) {
           <Image src={logoOnDark} alt="2devs" width={132} height={32} loading="eager" />
         </a>
         <nav aria-label={content.menuLabel}>
-          <a href="#products">{nav.products}</a>
-          <a href="#work">{nav.work}</a>
-          <a href="#services">{nav.services}</a>
-          <a href="#how">{nav.how}</a>
-          <a href="#faq">{nav.faq}</a>
+          {sections.map(({ href, label }) => (
+            <a key={href} href={href}>{label}</a>
+          ))}
         </nav>
         <a className="btn solid" href="#contact">{hero.start}</a>
         {/* A plain link: each language has its own root layout, so this is a full page load. */}
@@ -93,6 +100,9 @@ export function HomePage({ content }: { content: Content }) {
               </div>
             ))}
           </div>
+          <div className="cta-row">
+            <a className="btn solid" href="#contact">{hero.start}</a>
+          </div>
         </section>
 
         <section className="how" id="how">
@@ -132,11 +142,19 @@ export function HomePage({ content }: { content: Content }) {
               </div>
             ))}
           </div>
+          {mailto && <a className="btn" href={mailto}>{contact.cta}</a>}
         </section>
       </main>
 
       <footer>
-        <Image src={logoOnDark} alt="2devs" width={112} height={27} />
+        <div className="foot">
+          <Image src={logoOnDark} alt="2devs" width={112} height={27} />
+          <ul className="foot-links">
+            {sections.map(({ href, label }) => (
+              <li key={href}><a href={href}>{label}</a></li>
+            ))}
+          </ul>
+        </div>
       </footer>
     </>
   );
